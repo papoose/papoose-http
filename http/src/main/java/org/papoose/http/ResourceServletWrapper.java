@@ -126,7 +126,7 @@ class ResourceServletWrapper extends HttpServlet
         LOGGER.exiting(CLASS_NAME, "generateResponse");
     }
 
-    private int copyResource(InputStream in, OutputStream out) throws IOException
+    static int copyResource(InputStream in, OutputStream out) throws IOException
     {
         LOGGER.entering(CLASS_NAME, "copyResource", new Object[]{ in, out });
 
@@ -134,22 +134,17 @@ class ResourceServletWrapper extends HttpServlet
         int length = 0;
         int n;
 
-        try
+        try (InputStream input = in; OutputStream output = out)
         {
-            while ((n = in.read(buf, 0, buf.length)) != -1)
+            while ((n = input.read(buf, 0, buf.length)) != -1)
             {
-                out.write(buf, 0, n);
+                output.write(buf, 0, n);
                 length += n;
             }
 
             LOGGER.exiting(CLASS_NAME, "copyResource", length);
 
             return length;
-        }
-        finally
-        {
-            in.close();
-            out.close();
         }
     }
 
