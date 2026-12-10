@@ -27,8 +27,8 @@ class ServletContextImpl implements ServletContext
 {
     private final static String CLASS_NAME = ServletContextImpl.class.getName();
     private final static Logger LOGGER = Logger.getLogger(CLASS_NAME);
-    private final static ThreadLocal<ServletRegistration> CURRENT_SERVLET = new ThreadLocal<ServletRegistration>();
-    private final Map<String, Object> attributes = new Hashtable<String, Object>();
+    private final static ThreadLocal<ServletRegistration> CURRENT_SERVLET = new ThreadLocal<>();
+    private final Map<String, Object> attributes = new Hashtable<>();
     private final HttpContext httpContext;
     private final ServletDispatcher servletDispatcher;
     private int referenceCount;

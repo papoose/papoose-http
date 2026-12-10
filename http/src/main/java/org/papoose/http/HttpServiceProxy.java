@@ -23,7 +23,7 @@ class HttpServiceProxy implements HttpService
 {
     private final static String CLASS_NAME = HttpServiceProxy.class.getName();
     private final static Logger LOGGER = Logger.getLogger(CLASS_NAME);
-    private final Set<String> aliases = Collections.synchronizedSet(new HashSet<String>());
+    private final Set<String> aliases = Collections.synchronizedSet(new HashSet<>());
     private final HttpServiceImpl service;
 
     HttpServiceProxy(HttpServiceImpl service)

@@ -29,7 +29,7 @@ public class HttpManagedServiceFactory implements ManagedServiceFactory, Closeab
 {
     private final static String CLASS_NAME = HttpManagedServiceFactory.class.getName();
     private final static Logger LOGGER = Logger.getLogger(CLASS_NAME);
-    private final Map<String, Registration> httpServers = new HashMap<String, Registration>();
+    private final Map<String, Registration> httpServers = new HashMap<>();
     private final BundleContext bundleContext;
     private final String name;
 

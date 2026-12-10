@@ -25,7 +25,7 @@ public class ServletDispatcher extends HttpServlet
 {
     private final static String CLASS_NAME = ServletDispatcher.class.getName();
     private final static Logger LOGGER = Logger.getLogger(CLASS_NAME);
-    private final List<ServletRegistration> registrations = new CopyOnWriteArrayList<ServletRegistration>();
+    private final List<ServletRegistration> registrations = new CopyOnWriteArrayList<>();
 
     @Override
     protected void service(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException

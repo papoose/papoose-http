@@ -27,7 +27,7 @@ public class ServletContextInitParameterTestServlet extends GenericServlet
         BufferedWriter stream = new BufferedWriter(new OutputStreamWriter(response.getOutputStream()));
 
         Enumeration<String> enumeration = getServletConfig().getServletContext().getInitParameterNames();
-        SortedSet<String> names = new TreeSet<String>();
+        SortedSet<String> names = new TreeSet<>();
         while (enumeration.hasMoreElements())
         {
             names.add(enumeration.nextElement());

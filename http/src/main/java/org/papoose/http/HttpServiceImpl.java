@@ -39,9 +39,9 @@ public class HttpServiceImpl implements ServiceFactory
     private final static Properties EMPTY_PARAMS = new Properties();
     private final Object lock = new Object();
     private final Properties mime;
-    private final Map<HttpContext, ServletContextImpl> contexts = new HashMap<HttpContext, ServletContextImpl>();
-    private final static Set<Servlet> SERVLETS = new HashSet<Servlet>();
-    private final Map<String, ServletRegistration> registrations = new HashMap<String, ServletRegistration>();
+    private final Map<HttpContext, ServletContextImpl> contexts = new HashMap<>();
+    private final static Set<Servlet> SERVLETS = new HashSet<>();
+    private final Map<String, ServletRegistration> registrations = new HashMap<>();
     private final BundleContext context;
     private final ServletDispatcher dispatcher;
 

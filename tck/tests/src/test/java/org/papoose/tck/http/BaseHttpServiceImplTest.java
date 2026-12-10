@@ -706,7 +706,7 @@ public abstract class BaseHttpServiceImplTest
     @Test
     public void testBundleUnregsiter() throws Exception
     {
-        final Map<String, Object> state = new HashMap<String, Object>();
+        final Map<String, Object> state = new HashMap<>();
         share.addListener(new ShareListener()
         {
             public void get(String key, Object value)

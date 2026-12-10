@@ -29,7 +29,7 @@ public class AttributePrintTestServlet extends GenericServlet
         BufferedWriter stream = new BufferedWriter(new OutputStreamWriter(response.getOutputStream()));
 
         Enumeration<String> enumeration = getServletContext().getAttributeNames();
-        SortedSet<String> names = new TreeSet<String>();
+        SortedSet<String> names = new TreeSet<>();
         while (enumeration.hasMoreElements())
         {
             names.add(enumeration.nextElement());
