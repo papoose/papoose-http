@@ -23,8 +23,6 @@ public class PapooseBootLevelService
 
     public void start(Papoose papoose)
     {
-        LOGGER.entering(CLASS_NAME, "start", papoose);
-
         if (papoose == null) throw new IllegalArgumentException("Papoose instance is null");
 
         if (server != null)
@@ -44,8 +42,6 @@ public class PapooseBootLevelService
 
         httpService.start();
         bundleContext.registerService(HttpService.class.getName(), httpService, null);
-
-        LOGGER.exiting(CLASS_NAME, "start");
     }
 
     /**
@@ -57,8 +53,6 @@ public class PapooseBootLevelService
      */
     public void stop()
     {
-        LOGGER.entering(CLASS_NAME, "stop");
-
         if (server == null)
         {
             LOGGER.log(Level.WARNING, "Http service already stopped");
@@ -69,7 +63,5 @@ public class PapooseBootLevelService
         httpService = null;
         server.stop();
         server = null;
-
-        LOGGER.exiting(CLASS_NAME, "stop");
     }
 }

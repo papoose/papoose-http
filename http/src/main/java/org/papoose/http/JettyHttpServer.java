@@ -33,8 +33,6 @@ public class JettyHttpServer implements HttpServer
 
     public void start()
     {
-        LOGGER.entering(CLASS_NAME, "start");
-
         try
         {
             server.start();
@@ -43,14 +41,10 @@ public class JettyHttpServer implements HttpServer
         {
             LOGGER.log(Level.WARNING, "Error starting container", e);
         }
-
-        LOGGER.exiting(CLASS_NAME, "start");
     }
 
     public void stop()
     {
-        LOGGER.entering(CLASS_NAME, "stop");
-
         try
         {
             server.stop();
@@ -59,17 +53,11 @@ public class JettyHttpServer implements HttpServer
         {
             LOGGER.log(Level.WARNING, "Error stopping container", e);
         }
-
-        LOGGER.exiting(CLASS_NAME, "stop");
     }
 
     public static HttpServer generate(Dictionary<?, ?> dictionary)
     {
-        LOGGER.entering(CLASS_NAME, "generate", dictionary);
-
         JettyHttpServer server = new JettyHttpServer(dictionary);
-
-        LOGGER.exiting(CLASS_NAME, "generate", server);
 
         return server;
     }

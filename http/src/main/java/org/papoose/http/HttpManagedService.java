@@ -77,8 +77,6 @@ public class HttpManagedService implements ManagedService, Closeable
     @SuppressWarnings("rawtypes")
     public void updated(Dictionary dictionary) throws ConfigurationException
     {
-        LOGGER.entering(CLASS_NAME, "updated", dictionary);
-
         synchronized (lock)
         {
             if (httpService != null)
@@ -107,8 +105,6 @@ public class HttpManagedService implements ManagedService, Closeable
 
             registration = bundleContext.registerService(HttpService.class.getName(), httpService, dictionary);
         }
-
-        LOGGER.exiting(CLASS_NAME, "updated");
     }
 
     /**
@@ -116,8 +112,6 @@ public class HttpManagedService implements ManagedService, Closeable
      */
     public void close() throws IOException
     {
-        LOGGER.entering(CLASS_NAME, "close");
-
         synchronized (lock)
         {
             if (httpService != null)
@@ -132,7 +126,5 @@ public class HttpManagedService implements ManagedService, Closeable
                 if (LOGGER.isLoggable(Level.FINE)) LOGGER.fine("HTTP service " + this + " stopped successfully");
             }
         }
-
-        LOGGER.exiting(CLASS_NAME, "close");
     }
 }

@@ -86,8 +86,6 @@ public class HttpServiceImpl implements ServiceFactory
      */
     void registerServlet(String alias, Servlet servlet, Dictionary<?, ?> initParams, HttpContext httpContext) throws ServletException, NamespaceException
     {
-        LOGGER.entering(CLASS_NAME, "registerServlet", new Object[]{ alias, servlet, initParams, httpContext });
-
         if (servlet == null) throw new IllegalArgumentException("Servlet cannot be null");
 
         Properties p;
@@ -160,8 +158,6 @@ public class HttpServiceImpl implements ServiceFactory
         {
             ServletContextImpl.insertCurrentServlet(null);
         }
-
-        LOGGER.exiting(CLASS_NAME, "registerServlet");
     }
 
 
@@ -170,8 +166,6 @@ public class HttpServiceImpl implements ServiceFactory
      */
     void registerResources(String alias, String name, HttpContext httpContext) throws NamespaceException
     {
-        LOGGER.entering(CLASS_NAME, "registerResources", new Object[]{ alias, name, httpContext });
-
         if (httpContext == null) httpContext = createDefaultHttpContext();
 
         try
@@ -182,8 +176,6 @@ public class HttpServiceImpl implements ServiceFactory
         {
             LOGGER.log(Level.SEVERE, "Error registering resource wrapper servlet", se);
         }
-
-        LOGGER.exiting(CLASS_NAME, "registerResources");
     }
 
     /**
@@ -191,8 +183,6 @@ public class HttpServiceImpl implements ServiceFactory
      */
     void unregister(String alias, boolean destroy)
     {
-        LOGGER.entering(CLASS_NAME, "unregister", alias);
-
         ServletRegistration registration;
         synchronized (lock)
         {
@@ -218,8 +208,6 @@ public class HttpServiceImpl implements ServiceFactory
         {
             LOGGER.log(Level.WARNING, "Error destroying servlet", t);
         }
-
-        LOGGER.exiting(CLASS_NAME, "unregister");
     }
 
     /**
@@ -227,8 +215,6 @@ public class HttpServiceImpl implements ServiceFactory
      */
     HttpContext createDefaultHttpContext()
     {
-        LOGGER.entering(CLASS_NAME, "createDefaultHttpContext");
-
         HttpContext defaultContext = new HttpContext()
         {
             public boolean handleSecurity(HttpServletRequest request, HttpServletResponse response) throws IOException
@@ -248,8 +234,6 @@ public class HttpServiceImpl implements ServiceFactory
                 return null;
             }
         };
-
-        LOGGER.exiting(CLASS_NAME, "createDefaultHttpContext", defaultContext);
 
         return defaultContext;
     }

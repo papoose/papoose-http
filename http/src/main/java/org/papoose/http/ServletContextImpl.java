@@ -15,17 +15,13 @@ import java.util.Enumeration;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.logging.Logger;
 
 import org.osgi.service.http.HttpContext;
-
 
 /**
  */
 class ServletContextImpl implements ServletContext
 {
-    private final static String CLASS_NAME = ServletContextImpl.class.getName();
-    private final static Logger LOGGER = Logger.getLogger(CLASS_NAME);
     private final static ThreadLocal<ServletRegistration> CURRENT_SERVLET = new ThreadLocal<>();
     private final Map<String, Object> attributes = new ConcurrentHashMap<>();
     private final HttpContext httpContext;
@@ -80,13 +76,9 @@ class ServletContextImpl implements ServletContext
 
     public String getMimeType(String file)
     {
-        LOGGER.entering(CLASS_NAME, "getMimeType", file);
-
         String mimeType = httpContext.getMimeType(file);
 
         if (mimeType == null) mimeType = servletDispatcher.getServletContext().getMimeType(file);
-
-        LOGGER.exiting(CLASS_NAME, "getMimeType", mimeType);
 
         return mimeType;
     }

@@ -29,8 +29,6 @@ public class ServletDispatcher extends HttpServlet
     @Override
     protected void service(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException
     {
-        LOGGER.entering(CLASS_NAME, "service", new Object[]{ req, resp });
-
         String path = req.getPathInfo();
 
         while (true)
@@ -104,8 +102,6 @@ public class ServletDispatcher extends HttpServlet
 
     public ServletContext getContext(String uripath)
     {
-        LOGGER.entering(CLASS_NAME, "getContext", uripath);
-
         while (true)
         {
             for (ServletRegistration registration : registrations)
@@ -113,8 +109,6 @@ public class ServletDispatcher extends HttpServlet
                 if (uripath.equals(registration.getAlias()))
                 {
                     ServletContext context = registration.getContext();
-
-                    LOGGER.exiting(CLASS_NAME, "getContext", context);
 
                     return context;
                 }
@@ -126,15 +120,11 @@ public class ServletDispatcher extends HttpServlet
             uripath = uripath.substring(0, index);
         }
 
-        LOGGER.exiting(CLASS_NAME, "getContext", null);
-
         return null;
     }
 
     RequestDispatcher getRequestDispatcher(String path)
     {
-        LOGGER.entering(CLASS_NAME, "getRequestDispatcher", path);
-
         while (true)
         {
             for (final ServletRegistration registration : registrations)
@@ -226,8 +216,6 @@ public class ServletDispatcher extends HttpServlet
                         }
                     };
 
-                    LOGGER.exiting(CLASS_NAME, "getNamedDispatcher", dispatcher);
-
                     return dispatcher;
                 }
             }
@@ -238,18 +226,12 @@ public class ServletDispatcher extends HttpServlet
             path = path.substring(0, index);
         }
 
-        LOGGER.exiting(CLASS_NAME, "getNamedDispatcher", null);
-
         return null;
     }
 
     RequestDispatcher getNamedDispatcher(String name)
     {
-        LOGGER.entering(CLASS_NAME, "getNamedDispatcher", name);
-
         RequestDispatcher dispatcher = getRequestDispatcher(name);
-
-        LOGGER.exiting(CLASS_NAME, "getNamedDispatcher", dispatcher);
 
         return dispatcher;
     }

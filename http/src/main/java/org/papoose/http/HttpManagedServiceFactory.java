@@ -77,8 +77,6 @@ public class HttpManagedServiceFactory implements ManagedServiceFactory, Closeab
     @SuppressWarnings("rawtypes")
     public void updated(String pid, Dictionary dictionary) throws ConfigurationException
     {
-        LOGGER.entering(CLASS_NAME, "updated", new Object[]{ pid, dictionary });
-
         deleted(pid);
 
         if (LOGGER.isLoggable(Level.FINER)) LOGGER.finer("HTTP service " + pid + " starting...");
@@ -96,8 +94,6 @@ public class HttpManagedServiceFactory implements ManagedServiceFactory, Closeab
         ServiceRegistration registration = bundleContext.registerService(HttpService.class.getName(), httpService, dictionary);
 
         httpServers.put(pid, new Registration(server, httpService, registration));
-
-        LOGGER.exiting(CLASS_NAME, "updated");
     }
 
     /**
@@ -108,8 +104,6 @@ public class HttpManagedServiceFactory implements ManagedServiceFactory, Closeab
      */
     public void deleted(String pid)
     {
-        LOGGER.entering(CLASS_NAME, "deleted", pid);
-
         Registration registration = httpServers.remove(pid);
         if (registration != null)
         {
@@ -122,8 +116,6 @@ public class HttpManagedServiceFactory implements ManagedServiceFactory, Closeab
 
             if (LOGGER.isLoggable(Level.FINE)) LOGGER.fine("HTTP service " + pid + " stopped successfully");
         }
-
-        LOGGER.exiting(CLASS_NAME, "deleted");
     }
 
     /**
@@ -131,14 +123,10 @@ public class HttpManagedServiceFactory implements ManagedServiceFactory, Closeab
      */
     public void close()
     {
-        LOGGER.entering(CLASS_NAME, "close");
-
         for (String pid : httpServers.keySet())
         {
             deleted(pid);
         }
-
-        LOGGER.exiting(CLASS_NAME, "close");
     }
 
     private final static class Registration
