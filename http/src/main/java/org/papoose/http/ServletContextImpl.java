@@ -12,9 +12,9 @@ import java.io.InputStream;
 import java.net.URL;
 import java.util.Collections;
 import java.util.Enumeration;
-import java.util.Hashtable;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.logging.Logger;
 
 import org.osgi.service.http.HttpContext;
@@ -28,7 +28,7 @@ class ServletContextImpl implements ServletContext
     private final static String CLASS_NAME = ServletContextImpl.class.getName();
     private final static Logger LOGGER = Logger.getLogger(CLASS_NAME);
     private final static ThreadLocal<ServletRegistration> CURRENT_SERVLET = new ThreadLocal<>();
-    private final Map<String, Object> attributes = new Hashtable<>();
+    private final Map<String, Object> attributes = new ConcurrentHashMap<>();
     private final HttpContext httpContext;
     private final ServletDispatcher servletDispatcher;
     private int referenceCount;
