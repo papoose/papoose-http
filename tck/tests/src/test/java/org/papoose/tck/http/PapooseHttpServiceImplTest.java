@@ -39,7 +39,7 @@ public class PapooseHttpServiceImplTest extends BaseHttpServiceImplTest
 {
     private HttpServer server;
     private HttpServiceImpl httpService;
-    private ServiceRegistration registration;
+    private ServiceRegistration<?> registration;
 
     @Configuration
     public Option[] configure()

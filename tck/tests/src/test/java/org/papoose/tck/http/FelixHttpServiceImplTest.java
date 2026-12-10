@@ -68,8 +68,8 @@ public class FelixHttpServiceImplTest extends BaseHttpServiceImplTest
     @Test
     public void testResourceContextSharing() throws Exception
     {
-        ServiceReference sr = bundleContext.getServiceReference(HttpService.class.getName());
-        HttpService service = (HttpService) bundleContext.getService(sr);
+        ServiceReference<HttpService> sr = bundleContext.getServiceReference(HttpService.class);
+        HttpService service = bundleContext.getService(sr);
 
         HttpContext context = new HttpContext()
         {

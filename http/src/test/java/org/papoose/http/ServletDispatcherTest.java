@@ -10,7 +10,7 @@ import javax.servlet.ServletResponse;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
-import static junit.framework.Assert.fail;
+import static org.junit.Assert.fail;
 import org.junit.Test;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.doAnswer;
@@ -55,7 +55,7 @@ public class ServletDispatcherTest
         ServletContextImpl sc = new ServletContextImpl(context, null);
         ServletRegistration registration = new ServletRegistration("/a/b", servlet, sc, null);
 
-        doAnswer(new Answer()
+        doAnswer(new Answer<Object>()
         {
             public Object answer(InvocationOnMock invocation)
             {
@@ -85,7 +85,7 @@ public class ServletDispatcherTest
         ServletContextImpl sc = new ServletContextImpl(context, null);
         ServletRegistration registration = new ServletRegistration("/a/b", servlet, sc, null);
 
-        when(context.handleSecurity(request, response)).thenAnswer(new Answer()
+        when(context.handleSecurity(request, response)).thenAnswer(new Answer<Boolean>()
         {
             public Boolean answer(InvocationOnMock invocation)
             {
@@ -114,7 +114,7 @@ public class ServletDispatcherTest
         ServletContextImpl sc = new ServletContextImpl(context, null);
         ServletRegistration registration = new ServletRegistration("/", servlet, sc, null);
 
-        doAnswer(new Answer()
+        doAnswer(new Answer<Object>()
         {
             public Object answer(InvocationOnMock invocation)
             {
@@ -195,7 +195,7 @@ public class ServletDispatcherTest
         ServletContextImpl sc = new ServletContextImpl(context, null);
         ServletRegistration registration = new ServletRegistration("/cad", servlet, sc, null);
 
-        doAnswer(new Answer()
+        doAnswer(new Answer<Object>()
         {
             public Object answer(InvocationOnMock invocation)
             {
@@ -225,7 +225,7 @@ public class ServletDispatcherTest
         ServletContextImpl sc = new ServletContextImpl(context, null);
         ServletRegistration registration = new ServletRegistration("/a/b", servlet, sc, null);
 
-        doAnswer(new Answer()
+        doAnswer(new Answer<Object>()
         {
             public Object answer(InvocationOnMock invocation)
             {

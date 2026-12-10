@@ -41,6 +41,7 @@ class ServletConfigImpl implements ServletConfig
         return (String) initParams.get(name);
     }
 
+    @SuppressWarnings("rawtypes")
     public Enumeration getInitParameterNames()
     {
         return initParams.keys();

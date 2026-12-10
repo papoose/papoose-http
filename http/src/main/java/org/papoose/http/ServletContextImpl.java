@@ -92,6 +92,7 @@ class ServletContextImpl implements ServletContext
         return mimeType;
     }
 
+    @SuppressWarnings("rawtypes")
     public Set getResourcePaths(String path)
     {
         return null;
@@ -129,16 +130,21 @@ class ServletContextImpl implements ServletContext
         return servletDispatcher.getNamedDispatcher(name);
     }
 
+    @Deprecated
     public Servlet getServlet(String name) throws ServletException
     {
         return null;
     }
 
+    @Deprecated
+    @SuppressWarnings("rawtypes")
     public Enumeration getServlets()
     {
         return Collections.enumeration(Collections.<Object>emptySet());
     }
 
+    @Deprecated
+    @SuppressWarnings("rawtypes")
     public Enumeration getServletNames()
     {
         return Collections.enumeration(Collections.<Object>emptySet());
@@ -149,6 +155,7 @@ class ServletContextImpl implements ServletContext
         servletDispatcher.getServletContext().log(msg);
     }
 
+    @Deprecated
     public void log(Exception exception, String msg)
     {
         servletDispatcher.getServletContext().log(exception, msg);
@@ -174,6 +181,7 @@ class ServletContextImpl implements ServletContext
         return (String) CURRENT_SERVLET.get().getInitParams().get(name);
     }
 
+    @SuppressWarnings("rawtypes")
     public Enumeration getInitParameterNames()
     {
         return CURRENT_SERVLET.get().getInitParams().keys();
@@ -184,6 +192,7 @@ class ServletContextImpl implements ServletContext
         return attributes.get(name);
     }
 
+    @SuppressWarnings("rawtypes")
     public Enumeration getAttributeNames()
     {
         return Collections.enumeration(attributes.keySet());

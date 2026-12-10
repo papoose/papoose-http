@@ -18,9 +18,9 @@ class ServletRegistration
     private final String alias;
     private final Servlet servlet;
     private final ServletContextImpl context;
-    private final Dictionary initParams;
+    private final Dictionary<?, ?> initParams;
 
-    ServletRegistration(String alias, Servlet servlet, ServletContextImpl context, Dictionary initParams)
+    ServletRegistration(String alias, Servlet servlet, ServletContextImpl context, Dictionary<?, ?> initParams)
     {
         this.alias = ("/".equals(alias) ? "" : alias);
         this.servlet = servlet;
@@ -48,7 +48,7 @@ class ServletRegistration
         return servlet;
     }
 
-    public Dictionary getInitParams()
+    public Dictionary<?, ?> getInitParams()
     {
         return initParams;
     }

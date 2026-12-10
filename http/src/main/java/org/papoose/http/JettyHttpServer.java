@@ -64,7 +64,7 @@ public class JettyHttpServer implements HttpServer
         LOGGER.exiting(CLASS_NAME, "stop");
     }
 
-    public static HttpServer generate(Dictionary dictionary)
+    public static HttpServer generate(Dictionary<?, ?> dictionary)
     {
         LOGGER.entering(CLASS_NAME, "generate", dictionary);
 
@@ -75,7 +75,7 @@ public class JettyHttpServer implements HttpServer
         return server;
     }
 
-    private JettyHttpServer(Dictionary properties)
+    private JettyHttpServer(Dictionary<?, ?> properties)
     {
         int maxThreads = Util.parseInt(properties.get(HTTP_MAX_THREAD_SIZE), 5);
 

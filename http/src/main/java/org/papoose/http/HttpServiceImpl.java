@@ -85,7 +85,7 @@ public class HttpServiceImpl implements ServiceFactory
     /**
      * {@inheritDoc}
      */
-    void registerServlet(String alias, Servlet servlet, Dictionary initParams, HttpContext httpContext) throws ServletException, NamespaceException
+    void registerServlet(String alias, Servlet servlet, Dictionary<?, ?> initParams, HttpContext httpContext) throws ServletException, NamespaceException
     {
         LOGGER.entering(CLASS_NAME, "registerServlet", new Object[]{ alias, servlet, initParams, httpContext });
 
@@ -100,7 +100,7 @@ public class HttpServiceImpl implements ServiceFactory
         {
             p = new Properties();
 
-            Enumeration enumeration = initParams.keys();
+            Enumeration<?> enumeration = initParams.keys();
             while (enumeration.hasMoreElements())
             {
                 Object key = enumeration.nextElement();

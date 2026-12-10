@@ -75,6 +75,7 @@ public class HttpManagedServiceFactory implements ManagedServiceFactory, Closeab
      * @param dictionary The dictionary used to configure the HTTP service.
      * @throws ConfigurationException Thrown if an error occurs during the HTTP service's configuration.
      */
+    @SuppressWarnings("rawtypes")
     public void updated(String pid, Dictionary dictionary) throws ConfigurationException
     {
         LOGGER.entering(CLASS_NAME, "updated", new Object[]{ pid, dictionary });

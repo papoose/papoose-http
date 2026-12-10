@@ -31,6 +31,7 @@ class HttpServiceProxy implements HttpService
         this.service = service;
     }
 
+    @SuppressWarnings("rawtypes")
     public void registerServlet(String alias, Servlet servlet, Dictionary initparams, HttpContext context) throws ServletException, NamespaceException
     {
         LOGGER.entering(CLASS_NAME, "registerServlet", new Object[]{ alias, servlet, initparams, context });

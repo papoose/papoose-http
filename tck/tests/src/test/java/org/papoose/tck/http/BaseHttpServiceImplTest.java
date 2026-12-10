@@ -61,7 +61,7 @@ public abstract class BaseHttpServiceImplTest
 {
     @Inject
     protected BundleContext bundleContext;
-    protected ServiceReference shareReference;
+    protected ServiceReference<Share> shareReference;
     protected Share share;
 
     /**
@@ -82,8 +82,8 @@ public abstract class BaseHttpServiceImplTest
     @Test
     public void testServletRegistrations() throws Exception
     {
-        ServiceReference sr = bundleContext.getServiceReference(HttpService.class.getName());
-        HttpService service = (HttpService) bundleContext.getService(sr);
+        ServiceReference<HttpService> sr = bundleContext.getServiceReference(HttpService.class);
+        HttpService service = bundleContext.getService(sr);
 
         final AtomicBoolean hit = new AtomicBoolean(false);
         service.registerServlet("/a/b", new GenericServlet()
@@ -117,8 +117,8 @@ public abstract class BaseHttpServiceImplTest
     @Test
     public void testRegisterNullServlet() throws Exception
     {
-        ServiceReference sr = bundleContext.getServiceReference(HttpService.class.getName());
-        HttpService service = (HttpService) bundleContext.getService(sr);
+        ServiceReference<HttpService> sr = bundleContext.getServiceReference(HttpService.class);
+        HttpService service = bundleContext.getService(sr);
 
         try
         {
@@ -133,8 +133,8 @@ public abstract class BaseHttpServiceImplTest
     @Test
     public void testRequest() throws Exception
     {
-        ServiceReference sr = bundleContext.getServiceReference(HttpService.class.getName());
-        HttpService service = (HttpService) bundleContext.getService(sr);
+        ServiceReference<HttpService> sr = bundleContext.getServiceReference(HttpService.class);
+        HttpService service = bundleContext.getService(sr);
 
         service.registerServlet("/a/b", new RequestTestServlet(), null, null);
 
@@ -160,8 +160,8 @@ public abstract class BaseHttpServiceImplTest
     @Test
     public void testServletContext() throws Exception
     {
-        ServiceReference sr = bundleContext.getServiceReference(HttpService.class.getName());
-        HttpService service = (HttpService) bundleContext.getService(sr);
+        ServiceReference<HttpService> sr = bundleContext.getServiceReference(HttpService.class);
+        HttpService service = bundleContext.getService(sr);
 
         service.registerServlet("/a/b", new ServletContextTestServlet(), null, null);
 
@@ -187,8 +187,8 @@ public abstract class BaseHttpServiceImplTest
     @Test
     public void testServletParameters() throws Exception
     {
-        ServiceReference sr = bundleContext.getServiceReference(HttpService.class.getName());
-        HttpService service = (HttpService) bundleContext.getService(sr);
+        ServiceReference<HttpService> sr = bundleContext.getServiceReference(HttpService.class);
+        HttpService service = bundleContext.getService(sr);
 
         service.registerServlet("/a/b", new ParameterTestServlet(), null, null);
 
@@ -214,8 +214,8 @@ public abstract class BaseHttpServiceImplTest
     @Test
     public void testServletConfigInitParameters() throws Exception
     {
-        ServiceReference sr = bundleContext.getServiceReference(HttpService.class.getName());
-        HttpService service = (HttpService) bundleContext.getService(sr);
+        ServiceReference<HttpService> sr = bundleContext.getServiceReference(HttpService.class);
+        HttpService service = bundleContext.getService(sr);
 
         Dictionary<Object, Object> init = new Properties();
         init.put("a", "1");
@@ -246,8 +246,8 @@ public abstract class BaseHttpServiceImplTest
     @Test
     public void testServletContextInitParameters() throws Exception
     {
-        ServiceReference sr = bundleContext.getServiceReference(HttpService.class.getName());
-        HttpService service = (HttpService) bundleContext.getService(sr);
+        ServiceReference<HttpService> sr = bundleContext.getServiceReference(HttpService.class);
+        HttpService service = bundleContext.getService(sr);
 
         Dictionary<Object, Object> init = new Properties();
         init.put("a", "1");
@@ -278,8 +278,8 @@ public abstract class BaseHttpServiceImplTest
     @Test
     public void testSharedHttpContext() throws Exception
     {
-        ServiceReference sr = bundleContext.getServiceReference(HttpService.class.getName());
-        HttpService service = (HttpService) bundleContext.getService(sr);
+        ServiceReference<HttpService> sr = bundleContext.getServiceReference(HttpService.class);
+        HttpService service = bundleContext.getService(sr);
 
         HttpContext sharedContext = service.createDefaultHttpContext();
         HttpContext loneContext = service.createDefaultHttpContext();
@@ -312,8 +312,8 @@ public abstract class BaseHttpServiceImplTest
     @Test
     public void testOverlappingAliases() throws Exception
     {
-        ServiceReference sr = bundleContext.getServiceReference(HttpService.class.getName());
-        HttpService service = (HttpService) bundleContext.getService(sr);
+        ServiceReference<HttpService> sr = bundleContext.getServiceReference(HttpService.class);
+        HttpService service = bundleContext.getService(sr);
 
         service.registerServlet("/a", new PrintTestServlet("a"), null, null);
         service.registerServlet("/a/b", new PrintTestServlet("ab"), null, null);
@@ -387,8 +387,8 @@ public abstract class BaseHttpServiceImplTest
     @Test
     public void testCollidingAliases() throws Exception
     {
-        ServiceReference sr = bundleContext.getServiceReference(HttpService.class.getName());
-        HttpService service = (HttpService) bundleContext.getService(sr);
+        ServiceReference<HttpService> sr = bundleContext.getServiceReference(HttpService.class);
+        HttpService service = bundleContext.getService(sr);
 
         service.registerServlet("/a", new PrintTestServlet("a"), null, null);
         try
@@ -406,8 +406,8 @@ public abstract class BaseHttpServiceImplTest
     @Test
     public void testServletSharing() throws Exception
     {
-        ServiceReference sr = bundleContext.getServiceReference(HttpService.class.getName());
-        HttpService service = (HttpService) bundleContext.getService(sr);
+        ServiceReference<HttpService> sr = bundleContext.getServiceReference(HttpService.class);
+        HttpService service = bundleContext.getService(sr);
 
         Servlet servlet = new PrintTestServlet("a");
         service.registerServlet("/a", servlet, null, null);
@@ -426,8 +426,8 @@ public abstract class BaseHttpServiceImplTest
     @Test
     public void testServletRecycling() throws Exception
     {
-        ServiceReference sr = bundleContext.getServiceReference(HttpService.class.getName());
-        HttpService service = (HttpService) bundleContext.getService(sr);
+        ServiceReference<HttpService> sr = bundleContext.getServiceReference(HttpService.class);
+        HttpService service = bundleContext.getService(sr);
 
         final AtomicBoolean hit = new AtomicBoolean(false);
         Servlet servlet = new GenericServlet()
@@ -482,8 +482,8 @@ public abstract class BaseHttpServiceImplTest
     @Test
     public void testResourceRegistrations() throws Exception
     {
-        ServiceReference sr = bundleContext.getServiceReference(HttpService.class.getName());
-        HttpService service = (HttpService) bundleContext.getService(sr);
+        ServiceReference<HttpService> sr = bundleContext.getServiceReference(HttpService.class);
+        HttpService service = bundleContext.getService(sr);
 
         service.registerResources("/a/b", "/car", service.createDefaultHttpContext());
         try
@@ -501,8 +501,8 @@ public abstract class BaseHttpServiceImplTest
     @Test
     public void testResourceAbsolute() throws Exception
     {
-        ServiceReference sr = bundleContext.getServiceReference(HttpService.class.getName());
-        HttpService service = (HttpService) bundleContext.getService(sr);
+        ServiceReference<HttpService> sr = bundleContext.getServiceReference(HttpService.class);
+        HttpService service = bundleContext.getService(sr);
 
         service.registerResources("/a/b", "/org/papoose/tck", new HttpContext()
         {
@@ -548,8 +548,8 @@ public abstract class BaseHttpServiceImplTest
     @Test
     public void testResourceRelative() throws Exception
     {
-        ServiceReference sr = bundleContext.getServiceReference(HttpService.class.getName());
-        HttpService service = (HttpService) bundleContext.getService(sr);
+        ServiceReference<HttpService> sr = bundleContext.getServiceReference(HttpService.class);
+        HttpService service = bundleContext.getService(sr);
 
         service.registerResources("/a/b", "org/papoose/tck", new HttpContext()
         {
@@ -595,8 +595,8 @@ public abstract class BaseHttpServiceImplTest
     @Test
     public void testRegisterNullResource() throws Exception
     {
-        ServiceReference sr = bundleContext.getServiceReference(HttpService.class.getName());
-        HttpService service = (HttpService) bundleContext.getService(sr);
+        ServiceReference<HttpService> sr = bundleContext.getServiceReference(HttpService.class);
+        HttpService service = bundleContext.getService(sr);
 
         service.registerResources("/a/b", "/org/papoose/tck", null);
 
@@ -626,8 +626,8 @@ public abstract class BaseHttpServiceImplTest
     @Test
     public void testResourceSharing() throws Exception
     {
-        ServiceReference sr = bundleContext.getServiceReference(HttpService.class.getName());
-        HttpService service = (HttpService) bundleContext.getService(sr);
+        ServiceReference<HttpService> sr = bundleContext.getServiceReference(HttpService.class);
+        HttpService service = bundleContext.getService(sr);
 
         service.registerResources("/a/b", "/org/papoose/tck", null);
         try
@@ -645,8 +645,8 @@ public abstract class BaseHttpServiceImplTest
     @Test
     public void testResourceContextSharing() throws Exception
     {
-        ServiceReference sr = bundleContext.getServiceReference(HttpService.class.getName());
-        HttpService service = (HttpService) bundleContext.getService(sr);
+        ServiceReference<HttpService> sr = bundleContext.getServiceReference(HttpService.class);
+        HttpService service = bundleContext.getService(sr);
 
         HttpContext context = new HttpContext()
         {
@@ -764,8 +764,8 @@ public abstract class BaseHttpServiceImplTest
     @Before
     public void before()
     {
-        shareReference = bundleContext.getServiceReference(Share.class.getName());
-        share = (Share) bundleContext.getService(shareReference);
+        shareReference = bundleContext.getServiceReference(Share.class);
+        share = bundleContext.getService(shareReference);
     }
 
     @After
