@@ -95,7 +95,7 @@ class ResourceServletWrapper extends HttpServlet
         {
             throw ioe;
         }
-        catch (Exception e)
+        catch (RuntimeException e)
         {
             resp.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
         }
