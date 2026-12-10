@@ -4,7 +4,6 @@
 package org.papoose.http;
 
 /**
- * @version $Revision: $ $Date: $
  */
 public interface HttpServer
 {

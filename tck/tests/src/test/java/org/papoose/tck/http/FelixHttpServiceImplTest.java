@@ -29,7 +29,6 @@ import org.osgi.service.http.HttpService;
 
 
 /**
- * @version $Revision: $ $Date: $
  */
 @RunWith(PaxExam.class)
 public class FelixHttpServiceImplTest extends BaseHttpServiceImplTest

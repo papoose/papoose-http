@@ -32,7 +32,6 @@ import org.papoose.tck.http.servlets.ServletContextTestServlet;
 
 
 /**
- * @version $Revision: $ $Date: $
  */
 @RunWith(PaxExam.class)
 public class PapooseHttpServiceImplTest extends BaseHttpServiceImplTest

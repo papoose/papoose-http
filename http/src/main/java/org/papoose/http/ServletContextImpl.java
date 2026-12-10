@@ -21,7 +21,6 @@ import org.osgi.service.http.HttpContext;
 
 
 /**
- * @version $Revision: $ $Date: $
  */
 class ServletContextImpl implements ServletContext
 {

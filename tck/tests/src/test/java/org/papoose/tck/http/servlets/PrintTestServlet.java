@@ -14,7 +14,6 @@ import java.io.OutputStreamWriter;
 
 
 /**
- * @version $Revision: $ $Date: $
  */
 public class PrintTestServlet extends GenericServlet
 {

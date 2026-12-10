@@ -55,7 +55,6 @@ import org.papoose.test.bundles.share.ShareListener;
 
 
 /**
- * @version $Revision: $ $Date: $
  */
 public abstract class BaseHttpServiceImplTest
 {

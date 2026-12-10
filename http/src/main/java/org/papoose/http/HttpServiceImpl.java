@@ -30,7 +30,6 @@ import org.osgi.service.http.NamespaceException;
 
 
 /**
- * @version $Revision: $ $Date: $
  */
 public class HttpServiceImpl implements ServiceFactory
 {

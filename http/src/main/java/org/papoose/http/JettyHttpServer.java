@@ -18,7 +18,6 @@ import org.papoose.http.util.Util;
 
 
 /**
- * @version $Revision: $ $Date: $
  */
 public class JettyHttpServer implements HttpServer
 {

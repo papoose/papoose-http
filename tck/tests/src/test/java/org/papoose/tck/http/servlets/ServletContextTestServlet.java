@@ -15,7 +15,6 @@ import java.io.OutputStreamWriter;
 
 
 /**
- * @version $Revision: $ $Date: $
  */
 public class ServletContextTestServlet extends GenericServlet
 {

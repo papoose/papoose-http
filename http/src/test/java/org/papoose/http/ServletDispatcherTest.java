@@ -24,7 +24,6 @@ import org.osgi.service.http.HttpContext;
 
 
 /**
- * @version $Revision: $ $Date: $
  */
 public class ServletDispatcherTest
 {

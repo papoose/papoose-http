@@ -19,7 +19,6 @@ import java.util.TreeSet;
 
 
 /**
- * @version $Revision: $ $Date: $
  */
 public class AttributeInitTestServlet extends GenericServlet
 {

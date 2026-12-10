@@ -21,7 +21,6 @@ import org.osgi.service.http.HttpService;
  * Instances of {@link HttpService} can be created and configured using OSGi's
  * Configuration Admin Service.
  *
- * @version $Revision: 612 $ $Date: 2010-01-31 09:57:04 -0800 (Sun, 31 Jan 2010) $
  * @see ManagedServiceFactory
  * @see HttpService
  */

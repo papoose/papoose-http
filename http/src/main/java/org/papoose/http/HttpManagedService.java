@@ -18,7 +18,6 @@ import org.osgi.service.http.HttpService;
 
 
 /**
- * @version $Revision: $ $Date: $
  */
 public class HttpManagedService implements ManagedService, Closeable
 {

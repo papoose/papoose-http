@@ -13,7 +13,6 @@ import org.papoose.core.Papoose;
 
 
 /**
- * @version $Revision: $ $Date: $
  */
 public class PapooseBootLevelService
 {

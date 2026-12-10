@@ -17,7 +17,6 @@ import org.osgi.service.http.NamespaceException;
 
 
 /**
- * @version $Revision: $ $Date: $
  */
 class HttpServiceProxy implements HttpService
 {

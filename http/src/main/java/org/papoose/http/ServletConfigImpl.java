@@ -11,7 +11,6 @@ import java.util.Properties;
 
 
 /**
- * @version $Revision: $ $Date: $
  */
 class ServletConfigImpl implements ServletConfig
 {

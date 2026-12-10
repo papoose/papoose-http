@@ -22,7 +22,6 @@ import org.mortbay.thread.QueuedThreadPool;
 
 
 /**
- * @version $Revision: $ $Date: $
  */
 public class JettyHttpServerTest
 {

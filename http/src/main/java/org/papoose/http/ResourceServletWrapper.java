@@ -23,7 +23,6 @@ import org.osgi.service.http.HttpContext;
 
 
 /**
- * @version $Revision: $ $Date: $
  */
 class ResourceServletWrapper extends HttpServlet
 {

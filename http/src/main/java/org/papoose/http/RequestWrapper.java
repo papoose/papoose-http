@@ -9,7 +9,6 @@ import java.util.logging.Logger;
 
 
 /**
- * @version $Revision: $ $Date: $
  */
 public class RequestWrapper extends HttpServletRequestWrapper
 {
