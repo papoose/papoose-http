@@ -16,18 +16,11 @@ import static org.junit.Assert.fail;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
-import static org.ops4j.pax.exam.CoreOptions.equinox;
-import static org.ops4j.pax.exam.CoreOptions.felix;
-import static org.ops4j.pax.exam.CoreOptions.knopflerfish;
 import static org.ops4j.pax.exam.CoreOptions.mavenBundle;
 import static org.ops4j.pax.exam.CoreOptions.options;
-import static org.ops4j.pax.exam.CoreOptions.provision;
-import static org.ops4j.pax.exam.MavenUtils.asInProject;
+import org.ops4j.pax.exam.Configuration;
 import org.ops4j.pax.exam.Option;
-import static org.ops4j.pax.exam.container.def.PaxRunnerOptions.compendiumProfile;
-import static org.ops4j.pax.exam.container.def.PaxRunnerOptions.vmOption;
-import org.ops4j.pax.exam.junit.Configuration;
-import org.ops4j.pax.exam.junit.JUnit4TestRunner;
+import org.ops4j.pax.exam.junit.PaxExam;
 import org.osgi.framework.ServiceReference;
 import org.osgi.framework.ServiceRegistration;
 import org.osgi.service.http.HttpService;
@@ -41,7 +34,7 @@ import org.papoose.tck.http.servlets.ServletContextTestServlet;
 /**
  * @version $Revision: $ $Date: $
  */
-@RunWith(JUnit4TestRunner.class)
+@RunWith(PaxExam.class)
 public class PapooseHttpServiceImplTest extends BaseHttpServiceImplTest
 {
     private HttpServer server;
@@ -49,25 +42,14 @@ public class PapooseHttpServiceImplTest extends BaseHttpServiceImplTest
     private ServiceRegistration registration;
 
     @Configuration
-    public static Option[] configure()
+    public Option[] configure()
     {
         return options(
-                equinox(),
-                felix(),
-                knopflerfish(),
-                // papoose(),
-                // vmOption("-Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=5005"),
-                // this is necessary to let junit runner not timeout the remote process before attaching debugger
-                // setting timeout to 0 means wait as long as the remote service comes available.
-                // starting with version 0.5.0 of PAX Exam this is no longer required as by default the framework tests
-                // will not be triggered till the framework is not started
-                // waitForFrameworkStartup()
-                provision(
-                        mavenBundle().groupId("javax.servlet").artifactId("com.springsource.javax.servlet").version(asInProject()),
-                        mavenBundle().groupId("org.mortbay.jetty").artifactId("jetty").version(asInProject()),
-                        mavenBundle().groupId("org.mortbay.jetty").artifactId("jetty-util").version(asInProject()),
-                        mavenBundle().groupId("org.papoose.cmpn").artifactId("papoose-http").version(asInProject())
-                )
+                baseOptions(),
+                mavenBundle().groupId("org.apache.geronimo.specs").artifactId("geronimo-servlet_2.5_spec").versionAsInProject(),
+                mavenBundle().groupId("org.mortbay.jetty").artifactId("jetty").versionAsInProject(),
+                mavenBundle().groupId("org.mortbay.jetty").artifactId("jetty-util").versionAsInProject(),
+                mavenBundle().groupId("org.papoose.cmpn").artifactId("papoose-http").versionAsInProject()
         );
     }
 
