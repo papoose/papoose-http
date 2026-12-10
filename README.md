@@ -3,6 +3,7 @@ Papoose OSGi HTTP Service
 <em>An OSGi HTTP Service implementation.</em>
 
 [![Build](https://github.com/papoose/papoose-http/actions/workflows/build.yml/badge.svg)](https://github.com/papoose/papoose-http/actions/workflows/build.yml)
+[![Coverage Status](https://coveralls.io/repos/github/papoose/papoose-http/badge.svg?branch=master)](https://coveralls.io/github/papoose/papoose-http?branch=master)
 
 An OSGi Service Platform normally provides users with access to services on the Internet and other networks. This access allows users to remotely retrieve information from, and send control to, services in an OSGi Service Platform using a standard web browser.
 
