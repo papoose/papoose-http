@@ -63,7 +63,6 @@ public class JettyHttpServerTest
                 System.err.println("getServerInfo: " + getServletConfig().getServletContext().getServerInfo());
                 System.err.println("getServletContextName: " + getServletConfig().getServletContext().getServletContextName());
 //                getServletConfig().getServletContext().getServletContextName()
-                //Todo change body of implemented methods use File | Settings | File Templates.
             }
         }), "/a/b/*");
 
