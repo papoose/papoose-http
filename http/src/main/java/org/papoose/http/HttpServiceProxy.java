@@ -15,6 +15,8 @@ import org.osgi.service.http.HttpService;
 import org.osgi.service.http.NamespaceException;
 
 /**
+ * The {@link HttpService} that one bundle uses. The proxy records the aliases that
+ * the bundle registers. {@link #unregister()} removes all of these aliases.
  */
 class HttpServiceProxy implements HttpService
 {

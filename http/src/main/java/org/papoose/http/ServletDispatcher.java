@@ -19,11 +19,20 @@ import java.util.logging.Logger;
 
 
 /**
+ * A servlet that sends each request to the registered servlet with the best alias
+ * for the request path.
+ *
+ * <p>The dispatcher compares the full path with each alias first. If no alias is
+ * equal to the path, the dispatcher removes the last path segment and tries again.
+ * If no alias matches, the dispatcher sends a 404 (Not Found) error.
  */
 public class ServletDispatcher extends HttpServlet
 {
     private final static String CLASS_NAME = ServletDispatcher.class.getName();
     private final static Logger LOGGER = Logger.getLogger(CLASS_NAME);
+    /**
+     * The servlet registrations that this dispatcher searches for each request.
+     */
     private final List<ServletRegistration> registrations = new CopyOnWriteArrayList<>();
 
     @Override
@@ -100,6 +109,13 @@ public class ServletDispatcher extends HttpServlet
         registrations.clear();
     }
 
+    /**
+     * Returns the servlet context of the registered servlet with the best alias for a
+     * path. The match is the same as the match for a request.
+     *
+     * @param uripath the path to match
+     * @return the servlet context, or {@code null} if no alias matches
+     */
     public ServletContext getContext(String uripath)
     {
         while (true)

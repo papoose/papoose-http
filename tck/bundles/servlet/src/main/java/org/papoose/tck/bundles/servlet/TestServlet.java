@@ -18,11 +18,19 @@ import org.papoose.test.bundles.share.Share;
 
 
 /**
+ * A servlet that records its lifecycle in the {@link Share} service. The servlet
+ * puts {@code INIT} on init, {@code HIT} on each request, and {@code DESTROY} on
+ * destroy. Each response holds the text {@code HIT}.
  */
 public class TestServlet extends GenericServlet
 {
     private final Share share;
 
+    /**
+     * Creates a test servlet.
+     *
+     * @param share the service that receives the records
+     */
     public TestServlet(Share share)
     {
         this.share = share;

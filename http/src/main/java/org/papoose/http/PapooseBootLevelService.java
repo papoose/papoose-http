@@ -13,6 +13,7 @@ import org.papoose.core.Papoose;
 
 
 /**
+ * Starts and stops the HTTP service of a Papoose framework.
  */
 public class PapooseBootLevelService
 {
@@ -21,6 +22,14 @@ public class PapooseBootLevelService
     private volatile HttpServer server;
     private volatile HttpServiceImpl httpService;
 
+    /**
+     * Creates a Jetty server from the framework properties and starts it. Registers an
+     * {@link HttpService} for the server in the system bundle context. If the service
+     * is already started, this method logs a warning and does nothing.
+     *
+     * @param papoose the framework that supplies the properties and the system bundle context
+     * @throws IllegalArgumentException if {@code papoose} is {@code null}
+     */
     public void start(Papoose papoose)
     {
         if (papoose == null) throw new IllegalArgumentException("Papoose instance is null");

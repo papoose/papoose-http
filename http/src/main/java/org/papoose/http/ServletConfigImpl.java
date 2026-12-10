@@ -11,6 +11,7 @@ import java.util.Properties;
 
 
 /**
+ * The servlet configuration of a registered servlet. The servlet name is the alias.
  */
 class ServletConfigImpl implements ServletConfig
 {

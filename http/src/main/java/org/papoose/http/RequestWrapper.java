@@ -19,6 +19,10 @@ public class RequestWrapper extends HttpServletRequestWrapper
     /**
      * Constructs a request object wrapping the given request.
      *
+     * @param alias the alias that matches the request. The wrapper returns the alias
+     *              as the servlet path and removes the alias from the start of the
+     *              path info.
+     * @param request the request to wrap
      * @throws IllegalArgumentException if the request is null
      */
     public RequestWrapper(String alias, HttpServletRequest request)

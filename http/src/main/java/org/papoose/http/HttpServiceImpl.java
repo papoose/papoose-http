@@ -30,6 +30,11 @@ import org.osgi.service.http.NamespaceException;
 
 
 /**
+ * A service factory that gives each bundle an OSGi {@link HttpService}.
+ *
+ * <p>Each bundle registers servlets and resources at aliases in one
+ * {@link ServletDispatcher}. When a bundle releases its service, the factory
+ * unregisters the aliases of that bundle.
  */
 public class HttpServiceImpl implements ServiceFactory
 {
@@ -44,6 +49,13 @@ public class HttpServiceImpl implements ServiceFactory
     private final BundleContext context;
     private final ServletDispatcher dispatcher;
 
+    /**
+     * Creates a factory. Reads the default MIME types from {@code mime.properties}.
+     *
+     * @param context the bundle context that supplies the default resources
+     * @param dispatcher the dispatcher that receives the servlet registrations
+     * @throws IllegalArgumentException if an argument is {@code null}
+     */
     public HttpServiceImpl(BundleContext context, ServletDispatcher dispatcher)
     {
         if (context == null) throw new IllegalArgumentException("Bundle context is null");
@@ -71,8 +83,8 @@ public class HttpServiceImpl implements ServiceFactory
 
     /**
      * Stop the HTTP service.
-     * <p/>
-     * This method assumes that the service registration has been removed.
+     *
+     * <p>This method assumes that the service registration has been removed.
      */
     public void stop()
     {

@@ -11,6 +11,8 @@ import org.osgi.service.http.HttpContext;
 
 
 /**
+ * The registration of a servlet at an alias, with its servlet context and its init
+ * parameters.
  */
 class ServletRegistration
 {

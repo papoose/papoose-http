@@ -18,6 +18,8 @@ import org.papoose.http.util.Util;
 
 
 /**
+ * An {@link HttpServer} that uses Jetty. If Jetty cannot start or stop,
+ * {@link #start()} and {@link #stop()} log a warning and do not throw an exception.
  */
 public class JettyHttpServer implements HttpServer
 {
@@ -55,6 +57,17 @@ public class JettyHttpServer implements HttpServer
         }
     }
 
+    /**
+     * Creates a Jetty server from configuration properties. This method does not start
+     * the server.
+     *
+     * <p>The server has an HTTP connector only if {@link HttpServer#HTTP_PORT} has a value. The
+     * server has an HTTPS connector only if {@link HttpServer#HTTP_PORT_SECURE} has a value. The
+     * default maximum number of threads is 5.
+     *
+     * @param dictionary the configuration properties, with the names in {@link HttpServer}
+     * @return the new server
+     */
     public static HttpServer generate(Dictionary<?, ?> dictionary)
     {
         JettyHttpServer server = new JettyHttpServer(dictionary);

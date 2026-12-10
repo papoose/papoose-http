@@ -16,9 +16,14 @@ import org.papoose.test.bundles.share.Share;
 
 
 /**
+ * The activator of a test bundle. On start, it registers a {@link TestServlet} at
+ * {@link #ALIAS} in each {@link HttpService} that it finds.
  */
 public class Activator implements BundleActivator
 {
+    /**
+     * The alias of the test servlet.
+     */
     public final static String ALIAS = "/bundle";
 
     public void start(final BundleContext context) throws Exception

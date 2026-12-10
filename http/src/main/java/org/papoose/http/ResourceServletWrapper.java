@@ -21,6 +21,8 @@ import java.util.Properties;
 import org.osgi.service.http.HttpContext;
 
 /**
+ * A servlet that sends resources from an {@link HttpContext}. The resource name is
+ * the registered name followed by the path info of the request.
  */
 class ResourceServletWrapper extends HttpServlet
 {

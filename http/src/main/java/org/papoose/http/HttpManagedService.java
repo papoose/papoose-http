@@ -18,6 +18,8 @@ import org.osgi.service.http.HttpService;
 
 
 /**
+ * A managed service that runs one {@link HttpService}. Each configuration update
+ * replaces the current service with a new service that uses the new configuration.
  */
 public class HttpManagedService implements ManagedService, Closeable
 {

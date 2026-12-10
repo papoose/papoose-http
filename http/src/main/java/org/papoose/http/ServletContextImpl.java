@@ -19,6 +19,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import org.osgi.service.http.HttpContext;
 
 /**
+ * The servlet context that all servlets of one {@link HttpContext} share.
  */
 class ServletContextImpl implements ServletContext
 {
