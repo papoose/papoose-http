@@ -13,6 +13,6 @@ The Http Service supports two standard techniques for this purpose:
 
 ### More Resources ###
 
-*  Discuss Papoose at [http://groups.google.com/group/papoose-r4](http://groups.google.com/group/papoose-r4)
-*  Learn even more at [http://www.papoose-r4.org](http://www.papoose-r4.org)
-*  Check out code at [http://github.com/papoose/papoose-http](http://github.com/papoose/papoose-http)
+*  Discuss Papoose at [https://groups.google.com/g/papoose-r4](https://groups.google.com/g/papoose-r4)
+*  Learn even more at [https://www.papoose-r4.org](https://www.papoose-r4.org)
+*  Check out code at [https://github.com/papoose/papoose-http](https://github.com/papoose/papoose-http)
