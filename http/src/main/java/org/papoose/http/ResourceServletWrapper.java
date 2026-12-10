@@ -72,14 +72,11 @@ class ResourceServletWrapper extends HttpServlet
             }
             else
             {
-                AccessController.doPrivileged(new PrivilegedExceptionAction<Void>()
+                AccessController.doPrivileged((PrivilegedExceptionAction<Void>) () ->
                 {
-                    public Void run() throws Exception
-                    {
-                        generateResponse(url, resp, req);
+                    generateResponse(url, resp, req);
 
-                        return null;
-                    }
+                    return null;
                 }, acc);
             }
         }

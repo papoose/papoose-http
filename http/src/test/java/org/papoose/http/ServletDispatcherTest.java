@@ -20,8 +20,6 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.only;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
-import org.mockito.invocation.InvocationOnMock;
-import org.mockito.stubbing.Answer;
 import org.osgi.service.http.HttpContext;
 
 
@@ -55,14 +53,11 @@ public class ServletDispatcherTest
         ServletContextImpl sc = new ServletContextImpl(context, null);
         ServletRegistration registration = new ServletRegistration("/a/b", servlet, sc, null);
 
-        doAnswer(new Answer<Object>()
+        doAnswer(invocation ->
         {
-            public Object answer(InvocationOnMock invocation)
-            {
-                HttpServletResponse resp = (HttpServletResponse) invocation.getArguments()[1];
-                resp.setStatus(HttpServletResponse.SC_OK);
-                return null;
-            }
+            HttpServletResponse resp = (HttpServletResponse) invocation.getArguments()[1];
+            resp.setStatus(HttpServletResponse.SC_OK);
+            return null;
         }).when(servlet).service((ServletRequest) any(), (ServletResponse) any());
         when(context.handleSecurity(request, response)).thenReturn(true);
         when(request.getPathInfo()).thenReturn("/a/b/c");
@@ -85,14 +80,11 @@ public class ServletDispatcherTest
         ServletContextImpl sc = new ServletContextImpl(context, null);
         ServletRegistration registration = new ServletRegistration("/a/b", servlet, sc, null);
 
-        when(context.handleSecurity(request, response)).thenAnswer(new Answer<Boolean>()
+        when(context.handleSecurity(request, response)).thenAnswer(invocation ->
         {
-            public Boolean answer(InvocationOnMock invocation)
-            {
-                HttpServletResponse resp = (HttpServletResponse) invocation.getArguments()[1];
-                resp.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
-                return false;
-            }
+            HttpServletResponse resp = (HttpServletResponse) invocation.getArguments()[1];
+            resp.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+            return false;
         });
         when(request.getPathInfo()).thenReturn("/a/b/c");
 
@@ -114,14 +106,11 @@ public class ServletDispatcherTest
         ServletContextImpl sc = new ServletContextImpl(context, null);
         ServletRegistration registration = new ServletRegistration("/", servlet, sc, null);
 
-        doAnswer(new Answer<Object>()
+        doAnswer(invocation ->
         {
-            public Object answer(InvocationOnMock invocation)
-            {
-                HttpServletResponse resp = (HttpServletResponse) invocation.getArguments()[1];
-                resp.setStatus(HttpServletResponse.SC_OK);
-                return null;
-            }
+            HttpServletResponse resp = (HttpServletResponse) invocation.getArguments()[1];
+            resp.setStatus(HttpServletResponse.SC_OK);
+            return null;
         }).when(servlet).service((ServletRequest) any(), (ServletResponse) any());
         when(context.handleSecurity(request, response)).thenReturn(true);
         when(request.getPathInfo()).thenReturn("/a/b/c");
@@ -195,14 +184,11 @@ public class ServletDispatcherTest
         ServletContextImpl sc = new ServletContextImpl(context, null);
         ServletRegistration registration = new ServletRegistration("/cad", servlet, sc, null);
 
-        doAnswer(new Answer<Object>()
+        doAnswer(invocation ->
         {
-            public Object answer(InvocationOnMock invocation)
-            {
-                HttpServletResponse resp = (HttpServletResponse) invocation.getArguments()[1];
-                resp.setStatus(HttpServletResponse.SC_OK);
-                return null;
-            }
+            HttpServletResponse resp = (HttpServletResponse) invocation.getArguments()[1];
+            resp.setStatus(HttpServletResponse.SC_OK);
+            return null;
         }).when(servlet).service(request, response);
         when(context.handleSecurity(request, response)).thenReturn(true);
         when(request.getPathInfo()).thenReturn("/a/b/c");
@@ -225,14 +211,11 @@ public class ServletDispatcherTest
         ServletContextImpl sc = new ServletContextImpl(context, null);
         ServletRegistration registration = new ServletRegistration("/a/b", servlet, sc, null);
 
-        doAnswer(new Answer<Object>()
+        doAnswer(invocation ->
         {
-            public Object answer(InvocationOnMock invocation)
-            {
-                HttpServletResponse resp = (HttpServletResponse) invocation.getArguments()[1];
-                resp.setStatus(HttpServletResponse.SC_OK);
-                return null;
-            }
+            HttpServletResponse resp = (HttpServletResponse) invocation.getArguments()[1];
+            resp.setStatus(HttpServletResponse.SC_OK);
+            return null;
         }).when(servlet).service(request, response);
         when(context.handleSecurity(request, response)).thenReturn(true);
         when(request.getPathInfo()).thenReturn("/a/bar");
