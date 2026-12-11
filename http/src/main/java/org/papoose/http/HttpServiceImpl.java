@@ -247,10 +247,12 @@ public class HttpServiceImpl implements ServiceFactory {
         return defaultContext;
     }
 
+    @Override
     public Object getService(Bundle bundle, ServiceRegistration registration) {
         return new HttpServiceProxy(this);
     }
 
+    @Override
     public void ungetService(Bundle bundle, ServiceRegistration registration, Object service) {
         ((HttpServiceProxy) service).unregister();
     }

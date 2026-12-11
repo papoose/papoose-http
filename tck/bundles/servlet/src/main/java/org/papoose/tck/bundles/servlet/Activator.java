@@ -22,6 +22,7 @@ public class Activator implements BundleActivator {
     /** The alias of the test servlet. */
     public static final String ALIAS = "/bundle";
 
+    @Override
     public void start(final BundleContext context) throws Exception {
         ServiceReference reference = context.getServiceReference(Share.class.getName());
         final Share share = (Share) context.getService(reference);
@@ -60,6 +61,7 @@ public class Activator implements BundleActivator {
         tracker.open(true);
     }
 
+    @Override
     public void stop(BundleContext context) throws Exception {
         // normally one would be symmetric and unregister service but,
         // we are testing the service's ability to catch this

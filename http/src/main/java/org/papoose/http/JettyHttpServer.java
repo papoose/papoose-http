@@ -29,6 +29,7 @@ public class JettyHttpServer implements HttpServer {
         return servletDispatcher;
     }
 
+    @Override
     public void start() {
         try {
             server.start();
@@ -37,6 +38,7 @@ public class JettyHttpServer implements HttpServer {
         }
     }
 
+    @Override
     public void stop() {
         try {
             server.stop();
