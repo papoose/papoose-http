@@ -8,6 +8,7 @@ import org.papoose.test.bundles.share.Share;
 import java.io.BufferedWriter;
 import java.io.IOException;
 import java.io.OutputStreamWriter;
+import java.nio.charset.StandardCharsets;
 
 import javax.servlet.GenericServlet;
 import javax.servlet.ServletException;
@@ -39,7 +40,8 @@ public class TestServlet extends GenericServlet {
 
         HttpServletResponse response = (HttpServletResponse) res;
         BufferedWriter stream =
-                new BufferedWriter(new OutputStreamWriter(response.getOutputStream()));
+                new BufferedWriter(
+                        new OutputStreamWriter(response.getOutputStream(), StandardCharsets.UTF_8));
 
         stream.write("HIT");
         stream.newLine();
