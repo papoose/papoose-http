@@ -109,8 +109,9 @@ public abstract class BaseHttpServiceImplTest {
 
         try {
             HttpURLConnection conn = (HttpURLConnection) url.openConnection();
-            if (conn.getResponseCode() == HttpURLConnection.HTTP_NOT_FOUND)
+            if (conn.getResponseCode() == HttpURLConnection.HTTP_NOT_FOUND) {
                 throw new IOException("404");
+            }
             fail("Simple servlet improperly available");
         } catch (IOException e) {
         }
@@ -145,8 +146,9 @@ public abstract class BaseHttpServiceImplTest {
 
         try {
             HttpURLConnection conn = (HttpURLConnection) url.openConnection();
-            if (conn.getResponseCode() == HttpURLConnection.HTTP_NOT_FOUND)
+            if (conn.getResponseCode() == HttpURLConnection.HTTP_NOT_FOUND) {
                 throw new IOException("404");
+            }
             fail("Simple servlet improperly available");
         } catch (IOException e) {
         }
@@ -169,8 +171,9 @@ public abstract class BaseHttpServiceImplTest {
 
         try {
             HttpURLConnection conn = (HttpURLConnection) url.openConnection();
-            if (conn.getResponseCode() == HttpURLConnection.HTTP_NOT_FOUND)
+            if (conn.getResponseCode() == HttpURLConnection.HTTP_NOT_FOUND) {
                 throw new IOException("404");
+            }
             fail("Simple servlet improperly available");
         } catch (IOException e) {
         }
@@ -193,8 +196,9 @@ public abstract class BaseHttpServiceImplTest {
 
         try {
             HttpURLConnection conn = (HttpURLConnection) url.openConnection();
-            if (conn.getResponseCode() == HttpURLConnection.HTTP_NOT_FOUND)
+            if (conn.getResponseCode() == HttpURLConnection.HTTP_NOT_FOUND) {
                 throw new IOException("404");
+            }
             fail("Simple servlet improperly available");
         } catch (IOException e) {
         }
@@ -222,8 +226,9 @@ public abstract class BaseHttpServiceImplTest {
 
         try {
             HttpURLConnection conn = (HttpURLConnection) url.openConnection();
-            if (conn.getResponseCode() == HttpURLConnection.HTTP_NOT_FOUND)
+            if (conn.getResponseCode() == HttpURLConnection.HTTP_NOT_FOUND) {
                 throw new IOException("404");
+            }
             fail("Simple servlet improperly available");
         } catch (IOException e) {
         }
@@ -251,8 +256,9 @@ public abstract class BaseHttpServiceImplTest {
 
         try {
             HttpURLConnection conn = (HttpURLConnection) url.openConnection();
-            if (conn.getResponseCode() == HttpURLConnection.HTTP_NOT_FOUND)
+            if (conn.getResponseCode() == HttpURLConnection.HTTP_NOT_FOUND) {
                 throw new IOException("404");
+            }
             fail("Simple servlet improperly available");
         } catch (IOException e) {
         }
@@ -353,8 +359,9 @@ public abstract class BaseHttpServiceImplTest {
         try {
             url = new URL("http://localhost:8080/z");
             HttpURLConnection conn = (HttpURLConnection) url.openConnection();
-            if (conn.getResponseCode() == HttpURLConnection.HTTP_NOT_FOUND)
+            if (conn.getResponseCode() == HttpURLConnection.HTTP_NOT_FOUND) {
                 throw new IOException("404");
+            }
             fail("Should not have found anything");
         } catch (IOException e) {
         }
@@ -420,8 +427,9 @@ public abstract class BaseHttpServiceImplTest {
 
         try {
             HttpURLConnection conn = (HttpURLConnection) url.openConnection();
-            if (conn.getResponseCode() == HttpURLConnection.HTTP_NOT_FOUND)
+            if (conn.getResponseCode() == HttpURLConnection.HTTP_NOT_FOUND) {
                 throw new IOException("404");
+            }
             fail("Simple servlet improperly available");
         } catch (IOException e) {
         }
@@ -438,8 +446,9 @@ public abstract class BaseHttpServiceImplTest {
 
         try {
             HttpURLConnection conn = (HttpURLConnection) url.openConnection();
-            if (conn.getResponseCode() == HttpURLConnection.HTTP_NOT_FOUND)
+            if (conn.getResponseCode() == HttpURLConnection.HTTP_NOT_FOUND) {
                 throw new IOException("404");
+            }
             fail("Simple servlet improperly available");
         } catch (IOException e) {
         }
@@ -498,8 +507,9 @@ public abstract class BaseHttpServiceImplTest {
 
         try {
             HttpURLConnection conn = (HttpURLConnection) url.openConnection();
-            if (conn.getResponseCode() == HttpURLConnection.HTTP_NOT_FOUND)
+            if (conn.getResponseCode() == HttpURLConnection.HTTP_NOT_FOUND) {
                 throw new IOException("404");
+            }
             fail("Resource improperly available");
         } catch (IOException e) {
         }
@@ -543,8 +553,9 @@ public abstract class BaseHttpServiceImplTest {
 
         try {
             HttpURLConnection conn = (HttpURLConnection) url.openConnection();
-            if (conn.getResponseCode() == HttpURLConnection.HTTP_NOT_FOUND)
+            if (conn.getResponseCode() == HttpURLConnection.HTTP_NOT_FOUND) {
                 throw new IOException("404");
+            }
             fail("Resource improperly available");
         } catch (IOException e) {
         }
@@ -571,8 +582,9 @@ public abstract class BaseHttpServiceImplTest {
 
         try {
             HttpURLConnection conn = (HttpURLConnection) url.openConnection();
-            if (conn.getResponseCode() == HttpURLConnection.HTTP_NOT_FOUND)
+            if (conn.getResponseCode() == HttpURLConnection.HTTP_NOT_FOUND) {
                 throw new IOException("404");
+            }
             fail("Resource improperly available");
         } catch (IOException e) {
         }
@@ -643,8 +655,9 @@ public abstract class BaseHttpServiceImplTest {
 
         try {
             HttpURLConnection conn = (HttpURLConnection) url.openConnection();
-            if (conn.getResponseCode() == HttpURLConnection.HTTP_NOT_FOUND)
+            if (conn.getResponseCode() == HttpURLConnection.HTTP_NOT_FOUND) {
                 throw new IOException("404");
+            }
             fail("Resource improperly available");
         } catch (IOException e) {
         }
@@ -691,8 +704,9 @@ public abstract class BaseHttpServiceImplTest {
 
         try {
             HttpURLConnection conn = (HttpURLConnection) url.openConnection();
-            if (conn.getResponseCode() == HttpURLConnection.HTTP_NOT_FOUND)
+            if (conn.getResponseCode() == HttpURLConnection.HTTP_NOT_FOUND) {
                 throw new IOException("404");
+            }
             fail("Simple servlet improperly available");
         } catch (IOException e) {
         }

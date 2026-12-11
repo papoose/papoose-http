@@ -108,8 +108,9 @@ public class FelixHttpServiceImplTest extends BaseHttpServiceImplTest {
 
         try {
             HttpURLConnection conn = (HttpURLConnection) url.openConnection();
-            if (conn.getResponseCode() == HttpURLConnection.HTTP_NOT_FOUND)
+            if (conn.getResponseCode() == HttpURLConnection.HTTP_NOT_FOUND) {
                 throw new IOException("404");
+            }
             fail("Resource improperly available");
         } catch (IOException e) {
         }

@@ -53,14 +53,20 @@ class ResourceServletWrapper extends HttpServlet {
 
         final URL url = httpContext.getResource(path);
 
-        if (url == null) throw new ResourceNotFoundException();
+        if (url == null) {
+            throw new ResourceNotFoundException();
+        }
 
         String contentType = httpContext.getMimeType(path);
         if (contentType == null) {
             int index = path.lastIndexOf(".");
-            if (index > 0) contentType = mime.getProperty(path.substring(index + 1));
+            if (index > 0) {
+                contentType = mime.getProperty(path.substring(index + 1));
+            }
         }
-        if (contentType != null) resp.setContentType(contentType);
+        if (contentType != null) {
+            resp.setContentType(contentType);
+        }
 
         try {
             if (System.getSecurityManager() == null) {
@@ -77,8 +83,12 @@ class ResourceServletWrapper extends HttpServlet {
             }
         } catch (PrivilegedActionException pae) {
             Exception exception = pae.getException();
-            if (exception instanceof ServletException) throw (ServletException) exception;
-            if (exception instanceof IOException) throw (IOException) exception;
+            if (exception instanceof ServletException) {
+                throw (ServletException) exception;
+            }
+            if (exception instanceof IOException) {
+                throw (IOException) exception;
+            }
 
             resp.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
         } catch (IOException ioe) {
@@ -93,7 +103,9 @@ class ResourceServletWrapper extends HttpServlet {
         URLConnection conn = url.openConnection();
 
         long lastModified = conn.getLastModified();
-        if (lastModified != 0) resp.setDateHeader("Last-Modified", lastModified);
+        if (lastModified != 0) {
+            resp.setDateHeader("Last-Modified", lastModified);
+        }
 
         long modifiedSince = req.getDateHeader("If-Modified-Since");
         if (lastModified == 0 || modifiedSince == -1 || lastModified > modifiedSince) {

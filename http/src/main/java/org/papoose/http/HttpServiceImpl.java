@@ -55,8 +55,12 @@ public class HttpServiceImpl implements ServiceFactory {
      * @throws IllegalArgumentException if an argument is {@code null}
      */
     public HttpServiceImpl(BundleContext context, ServletDispatcher dispatcher) {
-        if (context == null) throw new IllegalArgumentException("Bundle context is null");
-        if (dispatcher == null) throw new IllegalArgumentException("Servlet dispatcher is null");
+        if (context == null) {
+            throw new IllegalArgumentException("Bundle context is null");
+        }
+        if (dispatcher == null) {
+            throw new IllegalArgumentException("Servlet dispatcher is null");
+        }
 
         this.context = context;
         this.dispatcher = dispatcher;
@@ -88,7 +92,9 @@ public class HttpServiceImpl implements ServiceFactory {
     void registerServlet(
             String alias, Servlet servlet, Dictionary<?, ?> initParams, HttpContext httpContext)
             throws ServletException, NamespaceException {
-        if (servlet == null) throw new IllegalArgumentException("Servlet cannot be null");
+        if (servlet == null) {
+            throw new IllegalArgumentException("Servlet cannot be null");
+        }
 
         Properties p;
         if (initParams == null) {
@@ -106,21 +112,26 @@ public class HttpServiceImpl implements ServiceFactory {
         ServletRegistration registration;
         ServletContextImpl servletContext;
         synchronized (lock) {
-            if (SERVLETS.contains(servlet))
+            if (SERVLETS.contains(servlet)) {
                 throw new ServletException("Unique instances are required for each registration");
+            }
 
             SERVLETS.add(servlet);
 
-            if (registrations.containsKey(alias))
+            if (registrations.containsKey(alias)) {
                 throw new NamespaceException("Alias " + alias + " already registered");
+            }
 
-            if (httpContext == null) httpContext = createDefaultHttpContext();
+            if (httpContext == null) {
+                httpContext = createDefaultHttpContext();
+            }
 
             servletContext = contexts.get(httpContext);
-            if (servletContext == null)
+            if (servletContext == null) {
                 contexts.put(
                         httpContext,
                         servletContext = new ServletContextImpl(httpContext, dispatcher));
+            }
 
             registration = new ServletRegistration(alias, servlet, servletContext, p);
             registrations.put(alias, registration);
@@ -140,8 +151,9 @@ public class HttpServiceImpl implements ServiceFactory {
             synchronized (lock) {
                 servletContext = contexts.get(httpContext);
                 servletContext.decrementReferenceCount();
-                if (servletContext.getReferenceCount() == 0)
+                if (servletContext.getReferenceCount() == 0) {
                     contexts.remove(registration.getHttpContext());
+                }
 
                 SERVLETS.remove(servlet);
 
@@ -150,7 +162,9 @@ public class HttpServiceImpl implements ServiceFactory {
 
             LOGGER.throwing(CLASS_NAME, "registerServlet", t);
 
-            if (t instanceof ServletException) throw (ServletException) t;
+            if (t instanceof ServletException) {
+                throw (ServletException) t;
+            }
             throw (RuntimeException) t;
         } finally {
             ServletContextImpl.insertCurrentServlet(null);
@@ -160,7 +174,9 @@ public class HttpServiceImpl implements ServiceFactory {
     /** {@inheritDoc} */
     void registerResources(String alias, String name, HttpContext httpContext)
             throws NamespaceException {
-        if (httpContext == null) httpContext = createDefaultHttpContext();
+        if (httpContext == null) {
+            httpContext = createDefaultHttpContext();
+        }
 
         try {
             registerServlet(
@@ -180,13 +196,16 @@ public class HttpServiceImpl implements ServiceFactory {
         synchronized (lock) {
             registration = registrations.remove(alias);
 
-            if (registration == null) return;
+            if (registration == null) {
+                return;
+            }
 
             ServletContextImpl servletContext = registration.getContext();
 
             servletContext.decrementReferenceCount();
-            if (servletContext.getReferenceCount() == 0)
+            if (servletContext.getReferenceCount() == 0) {
                 contexts.remove(registration.getHttpContext());
+            }
 
             SERVLETS.remove(registration.getServlet());
         }
@@ -194,7 +213,9 @@ public class HttpServiceImpl implements ServiceFactory {
         try {
             dispatcher.unregister(registration);
 
-            if (destroy) registration.getServlet().destroy();
+            if (destroy) {
+                registration.getServlet().destroy();
+            }
         } catch (Throwable t) {
             LOGGER.log(Level.WARNING, "Error destroying servlet", t);
         }
@@ -211,7 +232,9 @@ public class HttpServiceImpl implements ServiceFactory {
                     }
 
                     public URL getResource(String name) {
-                        if (name.startsWith("/")) name = name.substring(1);
+                        if (name.startsWith("/")) {
+                            name = name.substring(1);
+                        }
 
                         return context.getBundle().getResource(name);
                     }

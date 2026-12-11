@@ -55,11 +55,12 @@ public class ServletDispatcher extends HttpServlet {
                         } catch (IOException e) {
                             throw e;
                         } catch (ResourceNotFoundException e) {
-                            if (LOGGER.isLoggable(Level.FINEST))
+                            if (LOGGER.isLoggable(Level.FINEST)) {
                                 LOGGER.finest(
                                         "Registration at "
                                                 + registration.getAlias()
                                                 + " has no resource");
+                            }
                         } catch (Throwable t) {
                             LOGGER.log(Level.WARNING, "Problems calling ", t);
                             resp.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
@@ -75,7 +76,9 @@ public class ServletDispatcher extends HttpServlet {
 
             path = path.substring(0, Math.max(0, path.length() - 1));
             int index = path.lastIndexOf('/');
-            if (index == -1) break;
+            if (index == -1) {
+                break;
+            }
             path = path.substring(0, index);
         }
 
@@ -113,7 +116,9 @@ public class ServletDispatcher extends HttpServlet {
 
             uripath = uripath.substring(0, Math.max(0, uripath.length() - 1));
             int index = uripath.lastIndexOf('/');
-            if (index == -1) break;
+            if (index == -1) {
+                break;
+            }
             uripath = uripath.substring(0, index);
         }
 
@@ -147,11 +152,12 @@ public class ServletDispatcher extends HttpServlet {
                                         } catch (IOException e) {
                                             throw e;
                                         } catch (ResourceNotFoundException e) {
-                                            if (LOGGER.isLoggable(Level.FINEST))
+                                            if (LOGGER.isLoggable(Level.FINEST)) {
                                                 LOGGER.finest(
                                                         "Registration at "
                                                                 + registration.getAlias()
                                                                 + " has no resource");
+                                            }
                                         } catch (Throwable t) {
                                             LOGGER.log(Level.WARNING, "Problems calling ", t);
                                             resp.sendError(
@@ -183,11 +189,12 @@ public class ServletDispatcher extends HttpServlet {
                                         } catch (IOException e) {
                                             throw e;
                                         } catch (ResourceNotFoundException e) {
-                                            if (LOGGER.isLoggable(Level.FINEST))
+                                            if (LOGGER.isLoggable(Level.FINEST)) {
                                                 LOGGER.finest(
                                                         "Registration at "
                                                                 + registration.getAlias()
                                                                 + " has no resource");
+                                            }
                                         } catch (Throwable t) {
                                             LOGGER.log(Level.WARNING, "Problems calling ", t);
                                             resp.sendError(
@@ -210,7 +217,9 @@ public class ServletDispatcher extends HttpServlet {
 
             path = path.substring(0, Math.max(0, path.length() - 1));
             int index = path.lastIndexOf('/');
-            if (index == -1) break;
+            if (index == -1) {
+                break;
+            }
             path = path.substring(0, index);
         }
 

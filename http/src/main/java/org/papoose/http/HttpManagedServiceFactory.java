@@ -38,9 +38,12 @@ public class HttpManagedServiceFactory implements ManagedServiceFactory, Closeab
      * @param name The name for the factory.
      */
     public HttpManagedServiceFactory(BundleContext bundleContext, String name) {
-        if (bundleContext == null)
+        if (bundleContext == null) {
             throw new IllegalArgumentException("Bundle context cannot be null");
-        if (name == null) throw new IllegalArgumentException("Name cannot be null");
+        }
+        if (name == null) {
+            throw new IllegalArgumentException("Name cannot be null");
+        }
 
         this.bundleContext = bundleContext;
         this.name = name;
@@ -71,7 +74,9 @@ public class HttpManagedServiceFactory implements ManagedServiceFactory, Closeab
     public void updated(String pid, Dictionary dictionary) throws ConfigurationException {
         deleted(pid);
 
-        if (LOGGER.isLoggable(Level.FINER)) LOGGER.finer("HTTP service " + pid + " starting...");
+        if (LOGGER.isLoggable(Level.FINER)) {
+            LOGGER.finer("HTTP service " + pid + " starting...");
+        }
 
         HttpServer server = JettyHttpServer.generate(dictionary);
 
@@ -82,8 +87,9 @@ public class HttpManagedServiceFactory implements ManagedServiceFactory, Closeab
 
         httpService.start();
 
-        if (LOGGER.isLoggable(Level.FINE))
+        if (LOGGER.isLoggable(Level.FINE)) {
             LOGGER.fine("HTTP service " + pid + " started successfully");
+        }
 
         ServiceRegistration registration =
                 bundleContext.registerService(HttpService.class.getName(), httpService, dictionary);
@@ -102,14 +108,16 @@ public class HttpManagedServiceFactory implements ManagedServiceFactory, Closeab
         if (registration != null) {
             registration.serviceRegistration.unregister();
 
-            if (LOGGER.isLoggable(Level.FINER))
+            if (LOGGER.isLoggable(Level.FINER)) {
                 LOGGER.finer("HTTP service " + pid + " stopping...");
+            }
 
             registration.httpService.stop();
             registration.httpServer.stop();
 
-            if (LOGGER.isLoggable(Level.FINE))
+            if (LOGGER.isLoggable(Level.FINE)) {
                 LOGGER.fine("HTTP service " + pid + " stopped successfully");
+            }
         }
     }
 

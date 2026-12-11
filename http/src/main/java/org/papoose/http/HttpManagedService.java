@@ -38,8 +38,9 @@ public class HttpManagedService implements ManagedService, Closeable {
      *     wait until the service's configuration is updated otherwise.
      */
     public HttpManagedService(BundleContext bundleContext, boolean startDefault) {
-        if (bundleContext == null)
+        if (bundleContext == null) {
             throw new IllegalArgumentException("Bundle context cannot be null");
+        }
         this.bundleContext = bundleContext;
 
         if (startDefault) {
@@ -79,20 +80,23 @@ public class HttpManagedService implements ManagedService, Closeable {
             if (httpService != null) {
                 registration.unregister();
 
-                if (LOGGER.isLoggable(Level.FINER))
+                if (LOGGER.isLoggable(Level.FINER)) {
                     LOGGER.finer("HTTP service " + this + " stopping...");
+                }
 
                 httpService.stop();
                 server.stop();
 
-                if (LOGGER.isLoggable(Level.FINE))
+                if (LOGGER.isLoggable(Level.FINE)) {
                     LOGGER.fine("HTTP service " + this + " stopped successfully");
+                }
             }
 
             server = JettyHttpServer.generate(dictionary);
 
-            if (LOGGER.isLoggable(Level.FINER))
+            if (LOGGER.isLoggable(Level.FINER)) {
                 LOGGER.finer("HTTP service " + this + " starting...");
+            }
 
             server.start();
 
@@ -100,8 +104,9 @@ public class HttpManagedService implements ManagedService, Closeable {
 
             httpService.start();
 
-            if (LOGGER.isLoggable(Level.FINE))
+            if (LOGGER.isLoggable(Level.FINE)) {
                 LOGGER.fine("HTTP service " + this + " started successfully");
+            }
 
             registration =
                     bundleContext.registerService(
@@ -115,14 +120,16 @@ public class HttpManagedService implements ManagedService, Closeable {
             if (httpService != null) {
                 registration.unregister();
 
-                if (LOGGER.isLoggable(Level.FINER))
+                if (LOGGER.isLoggable(Level.FINER)) {
                     LOGGER.finer("HTTP service " + this + " stopping...");
+                }
 
                 httpService.stop();
                 server.stop();
 
-                if (LOGGER.isLoggable(Level.FINE))
+                if (LOGGER.isLoggable(Level.FINE)) {
                     LOGGER.fine("HTTP service " + this + " stopped successfully");
+                }
             }
         }
     }

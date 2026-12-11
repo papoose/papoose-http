@@ -26,7 +26,9 @@ public class Activator implements BundleActivator {
         ServiceReference reference = context.getServiceReference(Share.class.getName());
         final Share share = (Share) context.getService(reference);
 
-        if (share == null) throw new IllegalStateException("Share has not been started");
+        if (share == null) {
+            throw new IllegalStateException("Share has not been started");
+        }
 
         ServiceTracker tracker =
                 new ServiceTracker(

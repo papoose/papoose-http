@@ -67,7 +67,9 @@ class ServletContextImpl implements ServletContext {
     public String getMimeType(String file) {
         String mimeType = httpContext.getMimeType(file);
 
-        if (mimeType == null) mimeType = servletDispatcher.getServletContext().getMimeType(file);
+        if (mimeType == null) {
+            mimeType = servletDispatcher.getServletContext().getMimeType(file);
+        }
 
         return mimeType;
     }
