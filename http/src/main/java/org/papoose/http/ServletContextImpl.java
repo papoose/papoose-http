@@ -89,6 +89,7 @@ class ServletContextImpl implements ServletContext {
             try {
                 return url.openStream();
             } catch (IOException ignore) {
+                // The stream cannot be opened. The method returns null.
             }
         }
 

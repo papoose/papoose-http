@@ -44,7 +44,9 @@ public class Activator implements BundleActivator {
 
                                     return service;
                                 } catch (ServletException ignore) {
+                                    // The servlet cannot be registered. The method returns null.
                                 } catch (NamespaceException ignore) {
+                                    // The alias is already registered. The method returns null.
                                 }
                                 return null;
                             }
