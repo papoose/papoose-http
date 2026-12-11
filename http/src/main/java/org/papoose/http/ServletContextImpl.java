@@ -3,10 +3,8 @@
 
 package org.papoose.http;
 
-import javax.servlet.RequestDispatcher;
-import javax.servlet.Servlet;
-import javax.servlet.ServletContext;
-import javax.servlet.ServletException;
+import org.osgi.service.http.HttpContext;
+
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URL;
@@ -16,67 +14,57 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
-import org.osgi.service.http.HttpContext;
+import javax.servlet.RequestDispatcher;
+import javax.servlet.Servlet;
+import javax.servlet.ServletContext;
+import javax.servlet.ServletException;
 
-/**
- * The servlet context that all servlets of one {@link HttpContext} share.
- */
-class ServletContextImpl implements ServletContext
-{
-    private final static ThreadLocal<ServletRegistration> CURRENT_SERVLET = new ThreadLocal<>();
+/** The servlet context that all servlets of one {@link HttpContext} share. */
+class ServletContextImpl implements ServletContext {
+    private static final ThreadLocal<ServletRegistration> CURRENT_SERVLET = new ThreadLocal<>();
     private final Map<String, Object> attributes = new ConcurrentHashMap<>();
     private final HttpContext httpContext;
     private final ServletDispatcher servletDispatcher;
     private int referenceCount;
 
-    ServletContextImpl(HttpContext httpContext, ServletDispatcher servletDispatcher)
-    {
+    ServletContextImpl(HttpContext httpContext, ServletDispatcher servletDispatcher) {
         this.httpContext = httpContext;
         this.servletDispatcher = servletDispatcher;
     }
 
-    HttpContext getHttpContext()
-    {
+    HttpContext getHttpContext() {
         return httpContext;
     }
 
-    int getReferenceCount()
-    {
+    int getReferenceCount() {
         return referenceCount;
     }
 
-    void incrementReferenceCount()
-    {
+    void incrementReferenceCount() {
         referenceCount--;
     }
 
-    void decrementReferenceCount()
-    {
+    void decrementReferenceCount() {
         referenceCount++;
     }
 
-    public String getContextPath()
-    {
+    public String getContextPath() {
         return "";
     }
 
-    public ServletContext getContext(String uripath)
-    {
+    public ServletContext getContext(String uripath) {
         return servletDispatcher.getContext(uripath);
     }
 
-    public int getMajorVersion()
-    {
+    public int getMajorVersion() {
         return 2;
     }
 
-    public int getMinorVersion()
-    {
+    public int getMinorVersion() {
         return 5;
     }
 
-    public String getMimeType(String file)
-    {
+    public String getMimeType(String file) {
         String mimeType = httpContext.getMimeType(file);
 
         if (mimeType == null) mimeType = servletDispatcher.getServletContext().getMimeType(file);
@@ -85,128 +73,103 @@ class ServletContextImpl implements ServletContext
     }
 
     @SuppressWarnings("rawtypes")
-    public Set getResourcePaths(String path)
-    {
+    public Set getResourcePaths(String path) {
         return null;
     }
 
-    public URL getResource(String path)
-    {
+    public URL getResource(String path) {
         return httpContext.getResource(path);
     }
 
-    public InputStream getResourceAsStream(String path)
-    {
+    public InputStream getResourceAsStream(String path) {
         URL url = getResource(path);
-        if (url != null)
-        {
-            try
-            {
+        if (url != null) {
+            try {
                 return url.openStream();
-            }
-            catch (IOException ignore)
-            {
+            } catch (IOException ignore) {
             }
         }
 
         return null;
     }
 
-    public RequestDispatcher getRequestDispatcher(String path)
-    {
+    public RequestDispatcher getRequestDispatcher(String path) {
         return servletDispatcher.getRequestDispatcher(path);
     }
 
-    public RequestDispatcher getNamedDispatcher(String name)
-    {
+    public RequestDispatcher getNamedDispatcher(String name) {
         return servletDispatcher.getNamedDispatcher(name);
     }
 
     @Deprecated
-    public Servlet getServlet(String name) throws ServletException
-    {
+    public Servlet getServlet(String name) throws ServletException {
         return null;
     }
 
     @Deprecated
     @SuppressWarnings("rawtypes")
-    public Enumeration getServlets()
-    {
+    public Enumeration getServlets() {
         return Collections.enumeration(Collections.<Object>emptySet());
     }
 
     @Deprecated
     @SuppressWarnings("rawtypes")
-    public Enumeration getServletNames()
-    {
+    public Enumeration getServletNames() {
         return Collections.enumeration(Collections.<Object>emptySet());
     }
 
-    public void log(String msg)
-    {
+    public void log(String msg) {
         servletDispatcher.getServletContext().log(msg);
     }
 
     @Deprecated
-    public void log(Exception exception, String msg)
-    {
+    public void log(Exception exception, String msg) {
         servletDispatcher.getServletContext().log(exception, msg);
     }
 
-    public void log(String message, Throwable throwable)
-    {
+    public void log(String message, Throwable throwable) {
         servletDispatcher.getServletContext().log(message, throwable);
     }
 
-    public String getRealPath(String path)
-    {
+    public String getRealPath(String path) {
         return null;
     }
 
-    public String getServerInfo()
-    {
+    public String getServerInfo() {
         return "papoose-http/1.2";
     }
 
-    public String getInitParameter(String name)
-    {
+    public String getInitParameter(String name) {
         return (String) CURRENT_SERVLET.get().getInitParams().get(name);
     }
 
     @SuppressWarnings("rawtypes")
-    public Enumeration getInitParameterNames()
-    {
+    public Enumeration getInitParameterNames() {
         return CURRENT_SERVLET.get().getInitParams().keys();
     }
 
-    public Object getAttribute(String name)
-    {
+    public Object getAttribute(String name) {
         return attributes.get(name);
     }
 
     @SuppressWarnings("rawtypes")
-    public Enumeration getAttributeNames()
-    {
+    public Enumeration getAttributeNames() {
         return Collections.enumeration(attributes.keySet());
     }
 
-    public void setAttribute(String name, Object object)
-    {
+    public void setAttribute(String name, Object object) {
         attributes.put(name, object);
     }
 
-    public void removeAttribute(String name)
-    {
+    public void removeAttribute(String name) {
         attributes.remove(name);
     }
 
-    public String getServletContextName()
-    {
+    public String getServletContextName() {
         return "/";
     }
 
-    static void insertCurrentServlet(ServletRegistration initParams)
-    {
+    static void insertCurrentServlet(ServletRegistration initParams) {
         CURRENT_SERVLET.set(initParams);
     }
 }

@@ -3,25 +3,23 @@
 
 package org.papoose.tck.http.servlets;
 
-import javax.servlet.GenericServlet;
-import javax.servlet.ServletException;
-import javax.servlet.ServletRequest;
-import javax.servlet.ServletResponse;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
 import java.io.BufferedWriter;
 import java.io.IOException;
 import java.io.OutputStreamWriter;
 
+import javax.servlet.GenericServlet;
+import javax.servlet.ServletException;
+import javax.servlet.ServletRequest;
+import javax.servlet.ServletResponse;
+import javax.servlet.http.HttpServletResponse;
 
-/**
- */
-public class ServletContextTestServlet extends GenericServlet
-{
-    public void service(ServletRequest req, ServletResponse res) throws ServletException, IOException
-    {
+/** */
+public class ServletContextTestServlet extends GenericServlet {
+    public void service(ServletRequest req, ServletResponse res)
+            throws ServletException, IOException {
         HttpServletResponse response = (HttpServletResponse) res;
-        BufferedWriter stream = new BufferedWriter(new OutputStreamWriter(response.getOutputStream()));
+        BufferedWriter stream =
+                new BufferedWriter(new OutputStreamWriter(response.getOutputStream()));
 
         stream.write("#");
         stream.write(getServletConfig().getServletContext().getContextPath());
@@ -34,8 +32,7 @@ public class ServletContextTestServlet extends GenericServlet
         response.setStatus(HttpServletResponse.SC_OK);
     }
 
-    public String getServletInfo()
-    {
+    public String getServletInfo() {
         return ServletContextTestServlet.class.getName();
     }
 }

@@ -3,8 +3,6 @@
 
 package org.papoose.tck.bundles.servlet;
 
-import javax.servlet.ServletException;
-
 import org.osgi.framework.BundleActivator;
 import org.osgi.framework.BundleContext;
 import org.osgi.framework.ServiceReference;
@@ -14,59 +12,51 @@ import org.osgi.util.tracker.ServiceTracker;
 import org.osgi.util.tracker.ServiceTrackerCustomizer;
 import org.papoose.test.bundles.share.Share;
 
+import javax.servlet.ServletException;
 
 /**
- * The activator of a test bundle. On start, it registers a {@link TestServlet} at
- * {@link #ALIAS} in each {@link HttpService} that it finds.
+ * The activator of a test bundle. On start, it registers a {@link TestServlet} at {@link #ALIAS} in
+ * each {@link HttpService} that it finds.
  */
-public class Activator implements BundleActivator
-{
-    /**
-     * The alias of the test servlet.
-     */
-    public final static String ALIAS = "/bundle";
+public class Activator implements BundleActivator {
+    /** The alias of the test servlet. */
+    public static final String ALIAS = "/bundle";
 
-    public void start(final BundleContext context) throws Exception
-    {
+    public void start(final BundleContext context) throws Exception {
         ServiceReference reference = context.getServiceReference(Share.class.getName());
-        final Share share = (Share)context.getService(reference);
+        final Share share = (Share) context.getService(reference);
 
         if (share == null) throw new IllegalStateException("Share has not been started");
 
-        ServiceTracker tracker = new ServiceTracker(context, HttpService.class.getName(), new ServiceTrackerCustomizer()
-        {
-            public Object addingService(ServiceReference sr)
-            {
-                try
-                {
-                    HttpService service = (HttpService)context.getService(sr);
+        ServiceTracker tracker =
+                new ServiceTracker(
+                        context,
+                        HttpService.class.getName(),
+                        new ServiceTrackerCustomizer() {
+                            public Object addingService(ServiceReference sr) {
+                                try {
+                                    HttpService service = (HttpService) context.getService(sr);
 
-                    service.registerServlet(ALIAS, new TestServlet(share), null, null);
+                                    service.registerServlet(
+                                            ALIAS, new TestServlet(share), null, null);
 
-                    return service;
-                }
-                catch (ServletException ignore)
-                {
-                }
-                catch (NamespaceException ignore)
-                {
-                }
-                return null;
-            }
+                                    return service;
+                                } catch (ServletException ignore) {
+                                } catch (NamespaceException ignore) {
+                                }
+                                return null;
+                            }
 
-            public void modifiedService(ServiceReference reference, Object service)
-            {
-            }
+                            public void modifiedService(
+                                    ServiceReference reference, Object service) {}
 
-            public void removedService(ServiceReference reference, Object service)
-            {
-            }
-        });
+                            public void removedService(
+                                    ServiceReference reference, Object service) {}
+                        });
         tracker.open(true);
     }
 
-    public void stop(BundleContext context) throws Exception
-    {
+    public void stop(BundleContext context) throws Exception {
         // normally one would be symmetric and unregister service but,
         // we are testing the service's ability to catch this
     }

@@ -3,28 +3,21 @@
 
 package org.papoose.tck.http.servlets;
 
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.OutputStreamWriter;
+
 import javax.servlet.GenericServlet;
 import javax.servlet.ServletConfig;
 import javax.servlet.ServletException;
 import javax.servlet.ServletRequest;
 import javax.servlet.ServletResponse;
-import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
-import java.io.BufferedWriter;
-import java.io.IOException;
-import java.io.OutputStreamWriter;
-import java.util.Enumeration;
-import java.util.SortedSet;
-import java.util.TreeSet;
 
-
-/**
- */
-public class AttributeInitTestServlet extends GenericServlet
-{
+/** */
+public class AttributeInitTestServlet extends GenericServlet {
     @Override
-    public void init(ServletConfig config) throws ServletException
-    {
+    public void init(ServletConfig config) throws ServletException {
         super.init(config);
 
         getServletContext().setAttribute("a", "1");
@@ -32,10 +25,11 @@ public class AttributeInitTestServlet extends GenericServlet
         getServletContext().setAttribute("c", "3");
     }
 
-    public void service(ServletRequest req, ServletResponse res) throws ServletException, IOException
-    {
+    public void service(ServletRequest req, ServletResponse res)
+            throws ServletException, IOException {
         HttpServletResponse response = (HttpServletResponse) res;
-        BufferedWriter stream = new BufferedWriter(new OutputStreamWriter(response.getOutputStream()));
+        BufferedWriter stream =
+                new BufferedWriter(new OutputStreamWriter(response.getOutputStream()));
 
         stream.write("done");
         stream.newLine();
@@ -44,8 +38,7 @@ public class AttributeInitTestServlet extends GenericServlet
         response.setStatus(HttpServletResponse.SC_OK);
     }
 
-    public String getServletInfo()
-    {
+    public String getServletInfo() {
         return AttributeInitTestServlet.class.getName();
     }
 }

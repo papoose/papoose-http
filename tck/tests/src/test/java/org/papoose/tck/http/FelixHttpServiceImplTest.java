@@ -3,90 +3,82 @@
 
 package org.papoose.tck.http;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-import java.io.BufferedReader;
-import java.io.DataInputStream;
-import java.io.IOException;
-import java.io.InputStreamReader;
-import java.net.HttpURLConnection;
-import java.net.URL;
-
 import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.fail;
-import org.junit.Test;
-import org.junit.runner.RunWith;
 import static org.ops4j.pax.exam.CoreOptions.mavenBundle;
 import static org.ops4j.pax.exam.CoreOptions.options;
+
+import org.junit.Test;
+import org.junit.runner.RunWith;
 import org.ops4j.pax.exam.Configuration;
 import org.ops4j.pax.exam.Option;
 import org.ops4j.pax.exam.junit.PaxExam;
-import org.osgi.framework.Bundle;
 import org.osgi.framework.ServiceReference;
 import org.osgi.service.http.HttpContext;
 import org.osgi.service.http.HttpService;
 
+import java.io.DataInputStream;
+import java.io.IOException;
+import java.net.HttpURLConnection;
+import java.net.URL;
 
-/**
- */
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
+/** */
 @RunWith(PaxExam.class)
-public class FelixHttpServiceImplTest extends BaseHttpServiceImplTest
-{
+public class FelixHttpServiceImplTest extends BaseHttpServiceImplTest {
     @Configuration
-    public Option[] configure()
-    {
+    public Option[] configure() {
         return options(
                 baseOptions(),
-                mavenBundle().groupId("org.apache.felix").artifactId("org.apache.felix.http.jetty").versionAsInProject()
-        );
+                mavenBundle()
+                        .groupId("org.apache.felix")
+                        .artifactId("org.apache.felix.http.jetty")
+                        .versionAsInProject());
     }
 
     @Test
-    public void testServletContextInitParameters() throws Exception
-    {
+    public void testServletContextInitParameters() throws Exception {
         // Felix does not provide access to init parameters from the servlet context
     }
 
     @Test
-    public void testResourceAbsolute() throws Exception
-    {
+    public void testResourceAbsolute() throws Exception {
         // https://issues.apache.org/jira/browse/FELIX-2386
     }
 
     @Test
-    public void testRegisterNullServlet() throws Exception
-    {
+    public void testRegisterNullServlet() throws Exception {
         // https://issues.apache.org/jira/browse/FELIX-2387
     }
 
     /**
      * Workaround for FELIX-2386
+     *
      * @throws Exception if an error occurs while testing
      */
     @Test
-    public void testResourceContextSharing() throws Exception
-    {
+    public void testResourceContextSharing() throws Exception {
         ServiceReference<HttpService> sr = bundleContext.getServiceReference(HttpService.class);
         HttpService service = bundleContext.getService(sr);
 
-        HttpContext context = new HttpContext()
-        {
-            public boolean handleSecurity(HttpServletRequest request, HttpServletResponse response) throws IOException
-            {
-                return true;
-            }
+        HttpContext context =
+                new HttpContext() {
+                    public boolean handleSecurity(
+                            HttpServletRequest request, HttpServletResponse response)
+                            throws IOException {
+                        return true;
+                    }
 
-            public URL getResource(String name)
-            {
-                return BaseHttpServiceImplTest.class.getResource("/" + name);
-            }
+                    public URL getResource(String name) {
+                        return BaseHttpServiceImplTest.class.getResource("/" + name);
+                    }
 
-            public String getMimeType(String name)
-            {
-                return null;
-            }
-        };
+                    public String getMimeType(String name) {
+                        return null;
+                    }
+                };
 
         service.registerResources("/a/b", "/org/papoose/tck", context);
         service.registerResources("/a/c", "/org/papoose/tck", context);
@@ -114,20 +106,17 @@ public class FelixHttpServiceImplTest extends BaseHttpServiceImplTest
         service.unregister("/a/b");
         service.unregister("/a/c");
 
-        try
-        {
+        try {
             HttpURLConnection conn = (HttpURLConnection) url.openConnection();
-            if (conn.getResponseCode() == HttpURLConnection.HTTP_NOT_FOUND) throw new IOException("404");
+            if (conn.getResponseCode() == HttpURLConnection.HTTP_NOT_FOUND)
+                throw new IOException("404");
             fail("Resource improperly available");
-        }
-        catch (IOException e)
-        {
+        } catch (IOException e) {
         }
     }
 
     @Test
-    public void testBundleUnregsiter() throws Exception
-    {
+    public void testBundleUnregsiter() throws Exception {
         // https://issues.apache.org/jira/browse/FELIX-2394
     }
 }

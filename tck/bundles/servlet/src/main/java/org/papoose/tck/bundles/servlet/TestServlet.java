@@ -3,27 +3,24 @@
 
 package org.papoose.tck.bundles.servlet;
 
+import org.papoose.test.bundles.share.Share;
+
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.OutputStreamWriter;
+
 import javax.servlet.GenericServlet;
-import javax.servlet.ServletConfig;
 import javax.servlet.ServletException;
 import javax.servlet.ServletRequest;
 import javax.servlet.ServletResponse;
 import javax.servlet.http.HttpServletResponse;
-import java.io.BufferedWriter;
-import java.io.IOException;
-import java.io.OutputStreamWriter;
-import java.util.concurrent.atomic.AtomicReference;
-
-import org.papoose.test.bundles.share.Share;
-
 
 /**
- * A servlet that records its lifecycle in the {@link Share} service. The servlet
- * puts {@code INIT} on init, {@code HIT} on each request, and {@code DESTROY} on
- * destroy. Each response holds the text {@code HIT}.
+ * A servlet that records its lifecycle in the {@link Share} service. The servlet puts {@code INIT}
+ * on init, {@code HIT} on each request, and {@code DESTROY} on destroy. Each response holds the
+ * text {@code HIT}.
  */
-public class TestServlet extends GenericServlet
-{
+public class TestServlet extends GenericServlet {
     private final Share share;
 
     /**
@@ -31,18 +28,18 @@ public class TestServlet extends GenericServlet
      *
      * @param share the service that receives the records
      */
-    public TestServlet(Share share)
-    {
+    public TestServlet(Share share) {
         this.share = share;
     }
 
     @Override
-    public void service(ServletRequest req, ServletResponse res) throws ServletException, IOException
-    {
+    public void service(ServletRequest req, ServletResponse res)
+            throws ServletException, IOException {
         share.put("HIT", Boolean.TRUE);
 
         HttpServletResponse response = (HttpServletResponse) res;
-        BufferedWriter stream = new BufferedWriter(new OutputStreamWriter(response.getOutputStream()));
+        BufferedWriter stream =
+                new BufferedWriter(new OutputStreamWriter(response.getOutputStream()));
 
         stream.write("HIT");
         stream.newLine();
@@ -52,14 +49,12 @@ public class TestServlet extends GenericServlet
     }
 
     @Override
-    public void init() throws ServletException
-    {
+    public void init() throws ServletException {
         share.put("INIT", true);
     }
 
     @Override
-    public void destroy()
-    {
+    public void destroy() {
         share.put("DESTROY", true);
     }
 }

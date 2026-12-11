@@ -3,6 +3,12 @@
 
 package org.papoose.http;
 
+import org.osgi.framework.BundleContext;
+import org.osgi.framework.ServiceRegistration;
+import org.osgi.service.cm.ConfigurationException;
+import org.osgi.service.cm.ManagedService;
+import org.osgi.service.http.HttpService;
+
 import java.io.Closeable;
 import java.io.IOException;
 import java.util.Dictionary;
@@ -10,21 +16,13 @@ import java.util.Properties;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-import org.osgi.framework.BundleContext;
-import org.osgi.framework.ServiceRegistration;
-import org.osgi.service.cm.ConfigurationException;
-import org.osgi.service.cm.ManagedService;
-import org.osgi.service.http.HttpService;
-
-
 /**
- * A managed service that runs one {@link HttpService}. Each configuration update
- * replaces the current service with a new service that uses the new configuration.
+ * A managed service that runs one {@link HttpService}. Each configuration update replaces the
+ * current service with a new service that uses the new configuration.
  */
-public class HttpManagedService implements ManagedService, Closeable
-{
-    private final static String CLASS_NAME = HttpManagedService.class.getName();
-    private final static Logger LOGGER = Logger.getLogger(CLASS_NAME);
+public class HttpManagedService implements ManagedService, Closeable {
+    private static final String CLASS_NAME = HttpManagedService.class.getName();
+    private static final Logger LOGGER = Logger.getLogger(CLASS_NAME);
     private final Object lock = new Object();
     private final BundleContext bundleContext;
     private HttpServer server;
@@ -32,20 +30,19 @@ public class HttpManagedService implements ManagedService, Closeable
     private ServiceRegistration registration;
 
     /**
-     * Create a <code>HttpManagedService</code> which will be used to
-     * manage and configure instances of {@link HttpService} using OSGi's
-     * Configuration Admin Service.
+     * Create a <code>HttpManagedService</code> which will be used to manage and configure instances
+     * of {@link HttpService} using OSGi's Configuration Admin Service.
      *
      * @param bundleContext The OSGi {@link BundleContext} used to register OSGi service instances.
-     * @param startDefault  Start a default instance of {@link HttpService} if <code>true</code> or wait until the service's configuration is updated otherwise.
+     * @param startDefault Start a default instance of {@link HttpService} if <code>true</code> or
+     *     wait until the service's configuration is updated otherwise.
      */
-    public HttpManagedService(BundleContext bundleContext, boolean startDefault)
-    {
-        if (bundleContext == null) throw new IllegalArgumentException("Bundle context cannot be null");
+    public HttpManagedService(BundleContext bundleContext, boolean startDefault) {
+        if (bundleContext == null)
+            throw new IllegalArgumentException("Bundle context cannot be null");
         this.bundleContext = bundleContext;
 
-        if (startDefault)
-        {
+        if (startDefault) {
             Properties properties = new Properties();
 
             server = JettyHttpServer.generate(properties);
@@ -56,46 +53,46 @@ public class HttpManagedService implements ManagedService, Closeable
 
             httpService.start();
 
-            registration = bundleContext.registerService(HttpService.class.getName(), httpService, null);
+            registration =
+                    bundleContext.registerService(HttpService.class.getName(), httpService, null);
         }
 
-        if (LOGGER.isLoggable(Level.CONFIG))
-        {
+        if (LOGGER.isLoggable(Level.CONFIG)) {
             LOGGER.config("bundleContext: " + bundleContext);
             LOGGER.config("startDefault: " + startDefault);
         }
     }
 
     /**
-     * Update the HTTP service's configuration, unregistering from the
-     * OSGi service registry and stopping it if it had already started.  The
-     * new HTTP service will be started with the new configuration and
-     * registered in the OSGi service registry using the configuration
-     * parameters as service properties.
+     * Update the HTTP service's configuration, unregistering from the OSGi service registry and
+     * stopping it if it had already started. The new HTTP service will be started with the new
+     * configuration and registered in the OSGi service registry using the configuration parameters
+     * as service properties.
      *
      * @param dictionary The dictionary used to configure the HTTP service.
-     * @throws ConfigurationException Thrown if an error occurs during the HTTP service's configuration.
+     * @throws ConfigurationException Thrown if an error occurs during the HTTP service's
+     *     configuration.
      */
     @SuppressWarnings("rawtypes")
-    public void updated(Dictionary dictionary) throws ConfigurationException
-    {
-        synchronized (lock)
-        {
-            if (httpService != null)
-            {
+    public void updated(Dictionary dictionary) throws ConfigurationException {
+        synchronized (lock) {
+            if (httpService != null) {
                 registration.unregister();
 
-                if (LOGGER.isLoggable(Level.FINER)) LOGGER.finer("HTTP service " + this + " stopping...");
+                if (LOGGER.isLoggable(Level.FINER))
+                    LOGGER.finer("HTTP service " + this + " stopping...");
 
                 httpService.stop();
                 server.stop();
 
-                if (LOGGER.isLoggable(Level.FINE)) LOGGER.fine("HTTP service " + this + " stopped successfully");
+                if (LOGGER.isLoggable(Level.FINE))
+                    LOGGER.fine("HTTP service " + this + " stopped successfully");
             }
 
             server = JettyHttpServer.generate(dictionary);
 
-            if (LOGGER.isLoggable(Level.FINER)) LOGGER.finer("HTTP service " + this + " starting...");
+            if (LOGGER.isLoggable(Level.FINER))
+                LOGGER.finer("HTTP service " + this + " starting...");
 
             server.start();
 
@@ -103,29 +100,29 @@ public class HttpManagedService implements ManagedService, Closeable
 
             httpService.start();
 
-            if (LOGGER.isLoggable(Level.FINE)) LOGGER.fine("HTTP service " + this + " started successfully");
+            if (LOGGER.isLoggable(Level.FINE))
+                LOGGER.fine("HTTP service " + this + " started successfully");
 
-            registration = bundleContext.registerService(HttpService.class.getName(), httpService, dictionary);
+            registration =
+                    bundleContext.registerService(
+                            HttpService.class.getName(), httpService, dictionary);
         }
     }
 
-    /**
-     * Shuts down the HTTP service if one exists.
-     */
-    public void close() throws IOException
-    {
-        synchronized (lock)
-        {
-            if (httpService != null)
-            {
+    /** Shuts down the HTTP service if one exists. */
+    public void close() throws IOException {
+        synchronized (lock) {
+            if (httpService != null) {
                 registration.unregister();
 
-                if (LOGGER.isLoggable(Level.FINER)) LOGGER.finer("HTTP service " + this + " stopping...");
+                if (LOGGER.isLoggable(Level.FINER))
+                    LOGGER.finer("HTTP service " + this + " stopping...");
 
                 httpService.stop();
                 server.stop();
 
-                if (LOGGER.isLoggable(Level.FINE)) LOGGER.fine("HTTP service " + this + " stopped successfully");
+                if (LOGGER.isLoggable(Level.FINE))
+                    LOGGER.fine("HTTP service " + this + " stopped successfully");
             }
         }
     }

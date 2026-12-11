@@ -3,60 +3,52 @@
 
 package org.papoose.http;
 
-import javax.servlet.Servlet;
+import org.osgi.service.http.HttpContext;
 
 import java.util.Dictionary;
 
-import org.osgi.service.http.HttpContext;
+import javax.servlet.Servlet;
 
-
-/**
- * The registration of a servlet at an alias, with its servlet context and its init
- * parameters.
- */
-class ServletRegistration
-{
+/** The registration of a servlet at an alias, with its servlet context and its init parameters. */
+class ServletRegistration {
     private final String alias;
     private final Servlet servlet;
     private final ServletContextImpl context;
     private final Dictionary<?, ?> initParams;
 
-    ServletRegistration(String alias, Servlet servlet, ServletContextImpl context, Dictionary<?, ?> initParams)
-    {
+    ServletRegistration(
+            String alias,
+            Servlet servlet,
+            ServletContextImpl context,
+            Dictionary<?, ?> initParams) {
         this.alias = ("/".equals(alias) ? "" : alias);
         this.servlet = servlet;
         this.context = context;
         this.initParams = initParams;
     }
 
-    public ServletContextImpl getContext()
-    {
+    public ServletContextImpl getContext() {
         return context;
     }
 
-    public HttpContext getHttpContext()
-    {
+    public HttpContext getHttpContext() {
         return context.getHttpContext();
     }
 
-    public String getAlias()
-    {
+    public String getAlias() {
         return alias;
     }
 
-    public Servlet getServlet()
-    {
+    public Servlet getServlet() {
         return servlet;
     }
 
-    public Dictionary<?, ?> getInitParams()
-    {
+    public Dictionary<?, ?> getInitParams() {
         return initParams;
     }
 
     @Override
-    public boolean equals(Object o)
-    {
+    public boolean equals(Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
 
@@ -66,16 +58,12 @@ class ServletRegistration
     }
 
     @Override
-    public int hashCode()
-    {
+    public int hashCode() {
         return alias.hashCode();
     }
 
     @Override
-    public String toString()
-    {
-        return "ServletRegistration{" +
-               "alias='" + alias + '\'' +
-               '}';
+    public String toString() {
+        return "ServletRegistration{" + "alias='" + alias + '\'' + '}';
     }
 }
