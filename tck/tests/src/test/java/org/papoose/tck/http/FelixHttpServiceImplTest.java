@@ -4,10 +4,12 @@
 package org.papoose.tck.http;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.fail;
 import static org.ops4j.pax.exam.CoreOptions.mavenBundle;
 import static org.ops4j.pax.exam.CoreOptions.options;
 
+import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.ops4j.pax.exam.Configuration;
@@ -16,10 +18,13 @@ import org.ops4j.pax.exam.junit.PaxExam;
 import org.osgi.framework.ServiceReference;
 import org.osgi.service.http.HttpContext;
 import org.osgi.service.http.HttpService;
+import org.osgi.util.tracker.ServiceTracker;
 
 import java.io.DataInputStream;
 import java.io.IOException;
+import java.net.ConnectException;
 import java.net.HttpURLConnection;
+import java.net.Socket;
 import java.net.URL;
 
 import javax.servlet.http.HttpServletRequest;
@@ -28,6 +33,8 @@ import javax.servlet.http.HttpServletResponse;
 /** */
 @RunWith(PaxExam.class)
 public class FelixHttpServiceImplTest extends BaseHttpServiceImplTest {
+    private static final long STARTUP_TIMEOUT_MS = 30000;
+
     @Configuration
     public Option[] configure() {
         return options(
@@ -36,6 +43,37 @@ public class FelixHttpServiceImplTest extends BaseHttpServiceImplTest {
                         .groupId("org.apache.felix")
                         .artifactId("org.apache.felix.http.jetty")
                         .versionAsInProject());
+    }
+
+    /**
+     * Waits until the Felix bundle registers the HTTP service and port 8080 accepts connections.
+     * The Felix bundle starts Jetty on its own thread. The Felix bundle registers the HTTP service
+     * while Jetty starts, before Jetty opens the port.
+     *
+     * @throws Exception if the service or the port is not ready before the timeout
+     */
+    @Before
+    public void awaitHttpService() throws Exception {
+        ServiceTracker<HttpService, HttpService> tracker =
+                new ServiceTracker<>(bundleContext, HttpService.class, null);
+        tracker.open();
+        try {
+            assertNotNull(tracker.waitForService(STARTUP_TIMEOUT_MS));
+        } finally {
+            tracker.close();
+        }
+
+        long deadline = System.currentTimeMillis() + STARTUP_TIMEOUT_MS;
+        while (true) {
+            try (Socket ignored = new Socket("localhost", 8080)) {
+                return;
+            } catch (ConnectException e) {
+                if (System.currentTimeMillis() > deadline) {
+                    throw e;
+                }
+                Thread.sleep(50);
+            }
+        }
     }
 
     @Test
